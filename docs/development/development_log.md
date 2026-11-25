@@ -16,6 +16,11 @@ Development was re-opened per workflow instruction to re-verify implementation a
   - Summary: `243 passed, 17 warnings`
   - Notes: warnings are `DeprecationWarning` from third-party dependency `langsmith`.
 
+- Re-ran packaging build.
+  - Command: `python -m build`
+  - Result: **PASS**
+  - Artifacts: `dist/simple_expense_tracker-0.1.0.tar.gz`, `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
+
 ## Implementation notes
 - Added `/export.csv` endpoint that exports filtered expenses as CSV.
 - Added `/summary` page for monthly totals summary.
@@ -30,6 +35,6 @@ Development was re-opened per workflow instruction to re-verify implementation a
 
 ## Commands used
 - `python -m ensurepip --upgrade`
-- `python -m pip install -e ".[dev]"`
+- `python -m pip install -e " .[dev]"`
 - `python -m pytest -q`
 - `python -m build`
