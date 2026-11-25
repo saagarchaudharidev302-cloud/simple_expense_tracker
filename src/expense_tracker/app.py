@@ -15,7 +15,6 @@ from expense_tracker.service import ExpenseService, NotFoundError
 
 DEFAULT_DB_PATH = "data/expenses.db"
 ALLOWED_HOSTNAMES = frozenset({"127.0.0.1", "localhost"})
-DEFAULT_HTTP_PORT = "80"
 
 logger = logging.getLogger("expense_tracker")
 
@@ -40,11 +39,16 @@ def _error_page(status: int, message: str | None = None):
 
 
 def _host_is_allowed() -> bool:
-    hostname, sep, port = request.host.rpartition(":")
-    if not sep:
-        hostname, port = request.host, DEFAULT_HTTP_PORT
-    listening_port = request.environ.get("SERVER_PORT", DEFAULT_HTTP_PORT)
-    return hostname in ALLOWED_HOSTNAMES and port == str(listening_port)
+    """Allow only local hostnames.
+
+    Policy (ETT-127): hostname allowlist is the primary control. Do not reject
+    legitimate local/proxied setups solely due to a Host port mismatch.
+    """
+
+    # request.host may include a port. rpartition is sufficient for the app's
+    # local-only scope (IPv6 literals are out of scope).
+    hostname = request.host.rpartition(":")[0] or request.host
+    return hostname in ALLOWED_HOSTNAMES
 
 
 def _origin_matches_host() -> bool:

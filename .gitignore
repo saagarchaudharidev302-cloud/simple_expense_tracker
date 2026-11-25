@@ -13,6 +13,9 @@ credentials.json
 .claude/settings.local.json
 CLAUDE.local.md
 
+# --- Claude worktrees (local-only) ---
+.claude/worktrees/
+
 # --- Python ---
 .venv/
 venv/

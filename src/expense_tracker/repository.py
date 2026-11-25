@@ -1,4 +1,5 @@
 """SQLite access only: schema, CRUD and the filtered, ordered list."""
+
 import sqlite3
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -59,7 +60,13 @@ class ExpenseRepository:
 
     def _connection(self) -> sqlite3.Connection:
         if self._conn is None:
-            self._conn = sqlite3.connect(self._db_path)
+            # uri=True is required for the special in-memory shared cache URI.
+            # check_same_thread=False allows Flask test clients (and dev server)
+            # to service requests across threads while keeping a per-request
+            # repository (and thus per-thread usage) safe.
+            self._conn = sqlite3.connect(
+                self._db_path, uri=True, check_same_thread=False
+            )
             self._conn.row_factory = sqlite3.Row
         return self._conn
 
@@ -100,8 +107,8 @@ class ExpenseRepository:
         """Return the number of rows changed (0 when the id does not exist)."""
         with self._transaction() as conn:
             cursor = conn.execute(
-                "UPDATE expenses SET amount_minor = ?, category = ?, description = ?,"
-                " expense_date = ? WHERE id = ?",
+                "UPDATE expenses SET amount_minor = ?, category = ?, description = ?"
+                ", expense_date = ? WHERE id = ?",
                 (
                     expense.amount_minor,
                     expense.category,
@@ -150,3 +157,17 @@ class ExpenseRepository:
             .fetchall()
         )
         return [_to_expense(r) for r in rows]
+
+    def monthly_totals(self) -> list[sqlite3.Row]:
+        """Return monthly totals grouped by YYYY-MM."""
+        return (
+            self._connection()
+            .execute(
+                "SELECT substr(expense_date, 1, 7) AS month, "
+                "SUM(amount_minor) AS total_minor "
+                "FROM expenses "
+                "GROUP BY month "
+                "ORDER BY month DESC"
+            )
+            .fetchall()
+        )

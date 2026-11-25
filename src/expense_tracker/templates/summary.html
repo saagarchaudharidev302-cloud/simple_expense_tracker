@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Summary{% endblock %}
+{% block content %}
+<h1>Monthly summary</h1>
+
+{% if not summary %}
+  <p>No expenses recorded.</p>
+{% else %}
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Month</th><th>Total</th></tr>
+  </thead>
+  <tbody>
+  {% for row in summary %}
+    <tr>
+      <td>{{ row.month }}</td>
+      <td>{{ row.total_display }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

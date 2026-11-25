@@ -1,4 +1,5 @@
 """Business orchestration: validation, existence checks and display shaping."""
+
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
@@ -34,6 +35,12 @@ class ListResult:
     messages: dict[str, str] = field(default_factory=dict)
     # None when there are rows; otherwise which empty-state text to show.
     empty_state: str | None = None
+
+
+@dataclass(frozen=True)
+class MonthlyTotalView:
+    month: str  # YYYY-MM
+    total_display: str
 
 
 def format_amount(amount_minor: int) -> str:
@@ -86,3 +93,15 @@ class ExpenseService:
         if not views:
             empty_state = EMPTY_NO_MATCH if filters.applied else EMPTY_NONE_RECORDED
         return ListResult(views, filters.applied, filters.messages, empty_state)
+
+    def export_expenses(self, raw_filters: dict) -> list[ExpenseView]:
+        """Return the same rows as list view but without empty-state decoration."""
+        filters = validate_filters(raw_filters)
+        return [_to_view(e) for e in self._repo.list_expenses(filters)]
+
+    def monthly_summary(self) -> list[MonthlyTotalView]:
+        rows = self._repo.monthly_totals()
+        return [
+            MonthlyTotalView(month=row["month"], total_display=format_amount(row["total_minor"]))
+            for row in rows
+        ]
