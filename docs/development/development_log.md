@@ -6,6 +6,16 @@
 - Feature: CSV export endpoint.
 - Feature: Monthly totals summary page.
 
+## Re-opened Development (2026-11-25)
+Development was re-opened per workflow instruction to re-verify implementation and re-run tests.
+
+### Verification performed
+- Re-ran unit + integration tests.
+  - Command: `python -m pytest -q`
+  - Result: **PASS**
+  - Summary: `243 passed, 17 warnings`
+  - Notes: warnings are `DeprecationWarning` from third-party dependency `langsmith`.
+
 ## Implementation notes
 - Added `/export.csv` endpoint that exports filtered expenses as CSV.
 - Added `/summary` page for monthly totals summary.

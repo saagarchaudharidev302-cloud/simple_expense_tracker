@@ -3,7 +3,7 @@
 planning:
   status: approved
   approved: true
-  document: docs/planning/implementation_plan.md
+  document: docs/plan/implementation_plan.md
   handoff:
     target: design_agent
     status: ready
@@ -95,9 +95,9 @@ artifacts:
     status: updated
 
 development:
-  status: completed
+  status: in_progress
   started_on: 2026-11-25
-  completed_on: 2026-11-25
+  completed_on: null
   implemented_enhancements:
     - repo_hygiene_and_db_path
     - relaxed_host_validation
@@ -123,15 +123,13 @@ development:
     - docs/development/development_log.md
   tests:
     command: python -m pytest -q
-    result: PASS
-    summary: "243 passed"
+    result: not_run
+    summary: null
   build:
     command: python -m build
-    artifacts:
-      - dist/simple_expense_tracker-0.1.0-py3-none-any.whl
-      - dist/simple_expense_tracker-0.1.0.tar.gz
+    artifacts: []
   blockers: []
-  next_action: "Submit for human approval or code review per workflow; do not auto-advance."
+  next_action: "Re-opened Development: re-verify implementation against approved plan/design; re-run unit/integration tests; commit any required fixes; update docs/development/ and state.md."
 
 testing:
   status: in_progress
