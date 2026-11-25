@@ -41,8 +41,8 @@ coverage.xml
 .nox/
 
 # --- Build artifacts ---
-build/
-dist/
+/build/
+/dist/
 *.egg-info/
 *.egg
 .eggs/
