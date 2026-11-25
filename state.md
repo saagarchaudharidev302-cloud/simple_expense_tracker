@@ -132,3 +132,23 @@ development:
       - dist/simple_expense_tracker-0.1.0.tar.gz
   blockers: []
   next_action: "Submit for human approval or code review per workflow; do not auto-advance."
+
+testing:
+  status: in_progress
+  started_on: 2026-11-25
+  test_plan: docs/testing/test_plan.md
+  results:
+    pytest:
+      command: python -m pytest -q
+      status: pass
+      summary: "243 passed, 17 warnings"
+      notes:
+        - "Warnings are DeprecationWarning from third-party dependency langsmith (_beta_decorator.py)."
+    playwright:
+      status: not_run
+      reason: "Playwright not installed and not listed in requirements-dev.txt"
+  artifacts:
+    - docs/testing/test_plan.md
+    - docs/testing/test_report.md
+  blockers: []
+  next_action: "Complete remaining in-scope tests (if any) and submit Testing deliverables for human approval / next workflow stage."
