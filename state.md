@@ -134,16 +134,27 @@ development:
   next_action: "Submit Development deliverables for Human Approval Gate / Code Review stage (do not auto-advance)."
 
 testing:
-  status: in_progress
+  status: completed
   started_on: 2026-11-25
+  completed_on: 2026-11-25
   test_plan: docs/testing/test_plan.md
+  execution_order:
+    source: docs/jira/jira_mapping.md
+    epics:
+      - ENH-001
+      - ENH-002
   results:
     pytest:
       command: python -m pytest -q
       status: pass
       summary: "243 passed, 17 warnings"
+      duration: "9.80s"
       notes:
         - "Warnings are DeprecationWarning from third-party dependency langsmith (_beta_decorator.py)."
+    smoke:
+      cli_help:
+        command: python -m expense_tracker --help
+        status: pass
     playwright:
       status: not_run
       reason: "Playwright not installed and not listed in requirements-dev.txt"
@@ -151,4 +162,4 @@ testing:
     - docs/testing/test_plan.md
     - docs/testing/test_report.md
   blockers: []
-  next_action: "Complete remaining in-scope tests (if any) and submit Testing deliverables for human approval / next workflow stage."
+  next_action: "Submit Testing deliverables for Human Approval Gate / Code Review stage (do not auto-advance)."
