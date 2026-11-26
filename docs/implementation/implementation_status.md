@@ -12,15 +12,15 @@
 - ETT-131: Monthly totals summary view (repo aggregation + UI)
 
 ## Rework (2026-11-26)
-- MED-1: Simplified `_host_is_allowed()` logic (maintainability).
-- LOW-2: Documented IPv6 loopback support in README.
+- CR-001..CR-004: Address build documentation review findings:
+  - Clarified that `dist/` is git-ignored and not required for local runs.
+  - Capture runtime logs to `output/build_app.log`.
+  - Moved PID output to `output/build_app.pid` and ensured `*.pid` is git-ignored.
+  - Added smoke verification for `/`, `/export.csv`, `/summary`.
 
 ## Verification
-- Tests: `.venv\\Scripts\\python -m pytest -q`: **PASS** (257 passed, 3.10s)
-- App smoke check:
-  - `GET /`: **200 OK**
-  - `GET /export.csv`: **200 OK**
-  - `GET /summary`: **200 OK**
+- Tests: `.venv\\Scripts\\python -m pytest -q`: **PASS** (257 passed, 2.12s)
+- App smoke check: see `docs/build/build_report.md` (PowerShell verify snippet).
 
 ## Blockers
 - None
