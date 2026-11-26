@@ -37,13 +37,13 @@ Source: `docs/review/code_review_report.md`
 - `README.md`
 
 ## Verification (this run)
-- Unit/integration tests: `.venv\\Scripts\\python.exe -m pytest -q` → **257 passed in 3.74s**
+- Unit/integration tests: `.venv\\Scripts\\python -m pytest -q` → **257 passed in 3.10s**
 - App smoke check (background start + HTTP requests):
-  - Start: `Start-Process ... .venv\\Scripts\\python.exe -m expense_tracker --port 5055`
-  - `GET http://127.0.0.1:5055/` → **200 OK**
-  - `GET http://127.0.0.1:5055/export.csv` → **200 OK** (`Content-Type: text/csv; charset=utf-8`)
-  - `GET http://127.0.0.1:5055/summary` → **200 OK**
-  - Stop: `Stop-Process` on matching `expense_tracker --port 5055` processes
+  - Start: `Start-Process ... .venv\\Scripts\\python.exe -m expense_tracker --port 8005`
+  - `GET http://127.0.0.1:8005/` → **200 OK**
+  - `GET http://127.0.0.1:8005/export.csv` → **200 OK** (`Content-Type: text/csv; charset=utf-8`)
+  - `GET http://127.0.0.1:8005/summary` → **200 OK**
+  - Stop: `Stop-Process -Id (Get-NetTCPConnection -LocalPort 8005 -State Listen).OwningProcess`
 
 ## Notes
 - For browser-addressed IPv6 (`http://[::1]:PORT/`) to work end-to-end, the server must also be bound on IPv6 (e.g., `--host ::1`).

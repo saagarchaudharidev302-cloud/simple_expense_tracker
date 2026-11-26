@@ -16,7 +16,7 @@
 - LOW-2: Documented IPv6 loopback support in README.
 
 ## Verification
-- Tests: `.venv\\Scripts\\python.exe -m pytest -q`: **PASS** (257 passed, 3.74s)
+- Tests: `.venv\\Scripts\\python -m pytest -q`: **PASS** (257 passed, 3.10s)
 - App smoke check:
   - `GET /`: **200 OK**
   - `GET /export.csv`: **200 OK**
