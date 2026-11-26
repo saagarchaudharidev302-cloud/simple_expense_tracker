@@ -1,0 +1,946 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--timeout=30000"
+    ],
+    "configFile": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\playwright.config.ts",
+    "rootDir": "C:/Users/SagarChaudhary/Documents/simple_expense_tracker/docs/testing/automated_tests/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/SagarChaudhary/Documents/simple_expense_tracker/docs/testing/test_results/artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/SagarChaudhary/Documents/simple_expense_tracker/docs/testing/automated_tests/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests",
+        "snapshotDir": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5000",
+          "screenshot": "only-on-failure",
+          "trace": "retain-on-failure",
+          "video": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../test_results/playwright-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../test_results/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "../test_results/results.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 7,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ETT-127_host_validation.spec.ts",
+      "file": "ETT-127_host_validation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Host validation (local-only)",
+          "file": "ETT-127_host_validation.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-009 @ETT-127 Host localhost:anyport is allowed",
+              "ok": true,
+              "tags": [
+                "ETT-127"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 67,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:43:28.256Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f9f5a71eeaf9603b317-8347fd628d964f7d58c5",
+              "file": "ETT-127_host_validation.spec.ts",
+              "line": 4,
+              "column": 3
+            },
+            {
+              "title": "TC-010 @ETT-127 Host 127.0.0.1:anyport is allowed",
+              "ok": true,
+              "tags": [
+                "ETT-127"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:43:28.361Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f9f5a71eeaf9603b317-8aa9decdda31fe3806d9",
+              "file": "ETT-127_host_validation.spec.ts",
+              "line": 11,
+              "column": 3
+            },
+            {
+              "title": "TC-011 @ETT-127 Non-local Host is rejected",
+              "ok": true,
+              "tags": [
+                "ETT-127"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:43:28.398Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2f9f5a71eeaf9603b317-8cc9b790285de97cc15f",
+              "file": "ETT-127_host_validation.spec.ts",
+              "line": 18,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ETT-129_export_csv.spec.ts",
+      "file": "ETT-129_export_csv.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "CSV Export",
+          "file": "ETT-129_export_csv.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-001 @ETT-129 Export CSV from list downloads a CSV with header",
+              "ok": false,
+              "tags": [
+                "ETT-129"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 503,
+                      "error": {
+                        "message": "TypeError: download.text is not a function",
+                        "stack": "TypeError: download.text is not a function\n    at downloadCsv (C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts:54:25)\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:11:17",
+                        "location": {
+                          "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                          "column": 25,
+                          "line": 54
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\utils\\app.ts:54\n\n \u001b[90m 52 |\u001b[39m     page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/export csv/i\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m,\u001b[39m\n \u001b[90m 53 |\u001b[39m   ])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 54 |\u001b[39m   \u001b[36mreturn\u001b[39m \u001b[36mawait\u001b[39m download\u001b[33m.\u001b[39mtext()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 55 |\u001b[39m }\n \u001b[90m 56 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                            "column": 25,
+                            "line": 54
+                          },
+                          "message": "TypeError: download.text is not a function\n\n   at ..\\utils\\app.ts:54\n\n  52 |     page.getByRole('link', { name: /export csv/i }).click(),\n  53 |   ]);\n> 54 |   return await download.text();\n     |                         ^\n  55 | }\n  56 |\n    at downloadCsv (C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts:54:25)\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:11:17"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:43:28.268Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                        "column": 25,
+                        "line": 54
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "dcd3d3d41fea78de857b-70d2ca87adc388155a16",
+              "file": "ETT-129_export_csv.spec.ts",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "TC-002 @ETT-129 Export CSV includes newly created expense",
+              "ok": false,
+              "tags": [
+                "ETT-129"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 700,
+                      "error": {
+                        "message": "TypeError: download.text is not a function",
+                        "stack": "TypeError: download.text is not a function\n    at downloadCsv (C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts:54:25)\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:18:17",
+                        "location": {
+                          "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                          "column": 25,
+                          "line": 54
+                        },
+                        "snippet": "\u001b[90m   at \u001b[39m..\\utils\\app.ts:54\n\n \u001b[90m 52 |\u001b[39m     page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'link'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/export csv/i\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m,\u001b[39m\n \u001b[90m 53 |\u001b[39m   ])\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 54 |\u001b[39m   \u001b[36mreturn\u001b[39m \u001b[36mawait\u001b[39m download\u001b[33m.\u001b[39mtext()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 55 |\u001b[39m }\n \u001b[90m 56 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                            "column": 25,
+                            "line": 54
+                          },
+                          "message": "TypeError: download.text is not a function\n\n   at ..\\utils\\app.ts:54\n\n  52 |     page.getByRole('link', { name: /export csv/i }).click(),\n  53 |   ]);\n> 54 |   return await download.text();\n     |                         ^\n  55 | }\n  56 |\n    at downloadCsv (C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts:54:25)\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:18:17"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:43:29.436Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                        "column": 25,
+                        "line": 54
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "dcd3d3d41fea78de857b-69d1d39b6e3b5b8a4400",
+              "file": "ETT-129_export_csv.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "TC-003 @ETT-129 Export CSV respects category filter",
+              "ok": false,
+              "tags": [
+                "ETT-129"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 32278,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:5:8",
+                        "location": {
+                          "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts",
+                          "column": 8,
+                          "line": 5
+                        },
+                        "snippet": " \u001b[90m 3 |\u001b[39m\n \u001b[90m 4 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'CSV Export'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m   test\u001b[33m.\u001b[39mbeforeEach(\u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m   |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m clearAllExpensesViaUI(page)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts",
+                            "column": 8,
+                            "line": 5
+                          },
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m\n\n  3 |\n  4 | test.describe('CSV Export', () => {\n> 5 |   test.beforeEach(async ({ page }) => {\n    |        ^\n  6 |     await clearAllExpensesViaUI(page);\n  7 |   });\n  8 |\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:5:8"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                            "column": 16,
+                            "line": 34
+                          },
+                          "message": "Error: page.waitForURL: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at ..\\utils\\app.ts:34\n\n  32 |     await editLink.click();\n  33 |     await page.getByRole('button', { name: /delete/i }).click();\n> 34 |     await page.waitForURL(/\\/$/);\n     |                ^\n  35 |   }\n  36 | }\n  37 |\n    at clearAllExpensesViaUI (C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts:34:16)\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:6:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:43:30.795Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts",
+                        "column": 8,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "dcd3d3d41fea78de857b-4736a0540d5c692db4ec",
+              "file": "ETT-129_export_csv.spec.ts",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "TC-004 @ETT-129 Export CSV escapes commas and quotes in description",
+              "ok": false,
+              "tags": [
+                "ETT-129"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 32166,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:5:8",
+                        "location": {
+                          "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts",
+                          "column": 8,
+                          "line": 5
+                        },
+                        "snippet": " \u001b[90m 3 |\u001b[39m\n \u001b[90m 4 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'CSV Export'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m   test\u001b[33m.\u001b[39mbeforeEach(\u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m   |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m clearAllExpensesViaUI(page)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts",
+                            "column": 8,
+                            "line": 5
+                          },
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m\n\n  3 |\n  4 | test.describe('CSV Export', () => {\n> 5 |   test.beforeEach(async ({ page }) => {\n    |        ^\n  6 |     await clearAllExpensesViaUI(page);\n  7 |   });\n  8 |\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:5:8"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                            "column": 16,
+                            "line": 34
+                          },
+                          "message": "Error: page.waitForURL: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at ..\\utils\\app.ts:34\n\n  32 |     await editLink.click();\n  33 |     await page.getByRole('button', { name: /delete/i }).click();\n> 34 |     await page.waitForURL(/\\/$/);\n     |                ^\n  35 |   }\n  36 | }\n  37 |\n    at clearAllExpensesViaUI (C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts:34:16)\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts:6:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:44:03.903Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-129_export_csv.spec.ts",
+                        "column": 8,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "dcd3d3d41fea78de857b-af8471ad41ca056400d0",
+              "file": "ETT-129_export_csv.spec.ts",
+              "line": 34,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ETT-131_monthly_summary.spec.ts",
+      "file": "ETT-131_monthly_summary.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Monthly Summary",
+          "file": "ETT-131_monthly_summary.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-005 @ETT-131 Summary page shows a monthly totals table",
+              "ok": false,
+              "tags": [
+                "ETT-131"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 11169,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table')\u001b[22m\n\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts:12:43",
+                        "location": {
+                          "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts",
+                          "column": 43,
+                          "line": 12
+                        },
+                        "snippet": " \u001b[90m 10 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/summary'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 11 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'heading'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[35m/monthly summary/i\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 12 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'table'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 13 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 14 |\u001b[39m\n \u001b[90m 15 |\u001b[39m   test(\u001b[32m'TC-006 @ETT-131 Summary page includes totals for multiple months'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts",
+                            "column": 43,
+                            "line": 12
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table')\u001b[22m\n\n\n  10 |     await page.goto('/summary');\n  11 |     await expect(page.getByRole('heading', { name: /monthly summary/i })).toBeVisible();\n> 12 |     await expect(page.getByRole('table')).toBeVisible();\n     |                                           ^\n  13 |   });\n  14 |\n  15 |   test('TC-006 @ETT-131 Summary page includes totals for multiple months', async ({ page }) => {\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts:12:43"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:43:28.297Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts",
+                        "column": 43,
+                        "line": 12
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e47068347741e2c9aa90-ebe8ec145cfa0a149509",
+              "file": "ETT-131_monthly_summary.spec.ts",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "TC-006 @ETT-131 Summary page includes totals for multiple months",
+              "ok": false,
+              "tags": [
+                "ETT-131"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 30539,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                            "column": 38,
+                            "line": 42
+                          },
+                          "message": "Error: locator.selectOption: Test timeout of 30000ms exceeded.\nBrowser logs:\n\n<launching> C:\\Users\\SagarChaudhary\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\\Users\\SAGARC~1\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-6ODEFC --remote-debugging-pipe --no-startup-window\n<launched> pid=17772\n[pid=17772] <gracefully close start>\nCall log:\n\u001b[2m  - waiting for getByLabel(/category/i)\u001b[22m\n\u001b[2m    - locator resolved to <select name=\"category\">…</select>\u001b[22m\n\u001b[2m  - attempting select option action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m      - did not find some options\u001b[22m\n\u001b[2m    - retrying select option action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible and enabled\u001b[22m\n\u001b[2m       - did not find some options\u001b[22m\n\u001b[2m     - retrying select option action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible and enabled\u001b[22m\n\n\n   at ..\\utils\\app.ts:42\n\n  40 |   await page.getByRole('link', { name: /add expense/i }).click();\n  41 |   await page.getByLabel(/amount/i).fill(data.amount);\n> 42 |   await page.getByLabel(/category/i).selectOption({ label: data.category });\n     |                                      ^\n  43 |   await page.getByLabel(/description/i).fill(data.description);\n  44 |   await page.getByLabel(/date/i).fill(data.date);\n  45 |   await page.getByRole('button', { name: /save/i }).click();\n    at addExpense (C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts:42:38)\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts:17:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:43:40.222Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e47068347741e2c9aa90-ecf742f00ee2bf811dd5",
+              "file": "ETT-131_monthly_summary.spec.ts",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "TC-007 @ETT-131 Summary page month links navigate to filtered list view",
+              "ok": false,
+              "tags": [
+                "ETT-131"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 32090,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts",
+                            "column": 55,
+                            "line": 30
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '2026-11' })\u001b[22m\n\n\n  28 |\n  29 |     await page.goto('/summary');\n> 30 |     await page.getByRole('link', { name: '2026-11' }).click();\n     |                                                       ^\n  31 |     await expect(page).toHaveURL(/\\/?(.*&)?start=2026-11-01/);\n  32 |     await expect(page.getByRole('heading', { name: /expenses/i })).toBeVisible();\n  33 |   });\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts:30:55"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:44:11.775Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\\trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e47068347741e2c9aa90-4dfff499cd0905d7cbb4",
+              "file": "ETT-131_monthly_summary.spec.ts",
+              "line": 26,
+              "column": 3
+            },
+            {
+              "title": "TC-008 @ETT-131 Summary page handles no expenses without errors",
+              "ok": false,
+              "tags": [
+                "ETT-131"
+              ],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 32413,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts:5:8",
+                        "location": {
+                          "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts",
+                          "column": 8,
+                          "line": 5
+                        },
+                        "snippet": " \u001b[90m 3 |\u001b[39m\n \u001b[90m 4 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Monthly Summary'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m   test\u001b[33m.\u001b[39mbeforeEach(\u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n \u001b[90m   |\u001b[39m        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m clearAllExpensesViaUI(page)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts",
+                            "column": 8,
+                            "line": 5
+                          },
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded while running \"beforeEach\" hook.\u001b[39m\n\n  3 |\n  4 | test.describe('Monthly Summary', () => {\n> 5 |   test.beforeEach(async ({ page }) => {\n    |        ^\n  6 |     await clearAllExpensesViaUI(page);\n  7 |   });\n  8 |\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts:5:8"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts",
+                            "column": 16,
+                            "line": 34
+                          },
+                          "message": "Error: page.waitForURL: Test timeout of 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at ..\\utils\\app.ts:34\n\n  32 |     await editLink.click();\n  33 |     await page.getByRole('button', { name: /delete/i }).click();\n> 34 |     await page.waitForURL(/\\/$/);\n     |                ^\n  35 |   }\n  36 | }\n  37 |\n    at clearAllExpensesViaUI (C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\utils\\app.ts:34:16)\n    at C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts:6:5"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-26T05:44:44.717Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\\video.webm"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\\error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\test_results\\artifacts\\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\\trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Users\\SagarChaudhary\\Documents\\simple_expense_tracker\\docs\\testing\\automated_tests\\tests\\ETT-131_monthly_summary.spec.ts",
+                        "column": 8,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e47068347741e2c9aa90-74e932bc34b73af18a2a",
+              "file": "ETT-131_monthly_summary.spec.ts",
+              "line": 35,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-26T05:43:02.020Z",
+    "duration": 135588.662,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

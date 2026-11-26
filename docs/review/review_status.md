@@ -4,20 +4,20 @@ Date: 2026-11-26
 
 ## Summary
 - Branch: `development`
-- Reviewed HEAD: `c2160fe`
+- Reviewed HEAD: `4f44e7f`
 
 ## Finding counts
 - Critical: 0
 - High: 0
-- Medium: 1
-- Low: 2
+- Medium: 0
+- Low: 1
 
-## Previously blocking findings
-- HIGH-1 (Host parsing robustness / IPv6): **Resolved** (hostname extraction supports bracketed IPv6; `::1` allowed; tests added).
-- HIGH-2 (SQLite `check_same_thread=False`): **Resolved** (removed; SQLite default restored).
+## Resolved findings (this iteration)
+- MED-1: `_host_is_allowed()` contained redundant/unreachable logic → **Resolved** (simplified; malformed host rejection preserved as pre-check).
+- LOW-2: IPv6 support documentation missing → **Resolved** (README notes `::1` and bracketed host format).
 
 ## Unresolved findings
-- MED-1: `_host_is_allowed()` contains redundant/unreachable logic (maintainability only).
+- LOW-1: Unit tests import private functions from app module.
 
 ## Overall assessment
 **PASS** — Ready for Human Approval Gate.
