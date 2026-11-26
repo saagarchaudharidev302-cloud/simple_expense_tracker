@@ -1,23 +1,27 @@
-# Review Status — development branch
+# Review Status
 
-Date: 2026-11-26
+Status: COMPLETE
 
-## Summary
-- Branch: `development`
-- Reviewed HEAD: `4f44e7f`
+Branch: `development`
+
+Reviewed changeset:
+- Commit: `e32be63` — Build: record local run commands and status
+- Files: `docs/build/build_report.md`, `docs/build/build_status.md`
 
 ## Finding counts
 - Critical: 0
 - High: 0
-- Medium: 0
-- Low: 1
-
-## Resolved findings (this iteration)
-- MED-1: `_host_is_allowed()` contained redundant/unreachable logic → **Resolved** (simplified; malformed host rejection preserved as pre-check).
-- LOW-2: IPv6 support documentation missing → **Resolved** (README notes `::1` and bracketed host format).
+- Medium: 1
+- Low: 3
 
 ## Unresolved findings
-- LOW-1: Unit tests import private functions from app module.
+- None
+
+## Resolved findings
+- CR-001 (Medium)
+- CR-002 (Low)
+- CR-003 (Low)
+- CR-004 (Low)
 
 ## Overall assessment
-**PASS** — Ready for Human Approval Gate.
+PASS — Findings addressed: clarified artifact expectations (`dist/` git-ignored), captured logs to `output/`, moved PID to `output/`, and verified key endpoints (`/`, `/export.csv`, `/summary`).

@@ -34,3 +34,8 @@ Thumbs.db
 # Local agent/worktree artifacts
 .claude/worktrees/
 
+# Runtime/output artifacts
+*.pid
+output/
+*.log
+
