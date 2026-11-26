@@ -89,11 +89,12 @@ def _host_is_allowed() -> bool:
     hostname = _extract_hostname(request.host)
     if hostname is None:
         return False
-    if hostname in ALLOWED_HOSTNAMES:
-        return True
-    if ":" not in hostname and not _HOST_RE.fullmatch(hostname):
+
+    # Reject obviously malformed hostname values early (defense in depth).
+    if hostname not in ALLOWED_HOSTNAMES and not _HOST_RE.fullmatch(hostname):
         return False
-    return False
+
+    return hostname in ALLOWED_HOSTNAMES
 
 
 def _origin_matches_host() -> bool:

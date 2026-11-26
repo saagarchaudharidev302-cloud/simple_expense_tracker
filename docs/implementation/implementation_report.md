@@ -16,38 +16,35 @@ Implementation performed per approved requirements and plan:
 ## Rework log (2026-11-26)
 Source: `docs/review/code_review_report.md`
 
-- HIGH-1 — Host validation parsing fragile for IPv6 / bracketed hosts
-  - Fix: implemented robust Host parsing via `_extract_hostname()` supporting `host`, `host:port`, `[ipv6]`, `[ipv6]:port`.
-  - Policy: explicitly allow IPv6 loopback (`::1`).
-  - Tests: added unit coverage for parsing and allow/deny behavior.
+- MED-1 — `_host_is_allowed()` contains redundant/unreachable logic (minor maintainability)
+  - Fix: simplified `_host_is_allowed()` to:
+    - reject malformed hostnames (defense-in-depth) before allowlist check
+    - return allowlist membership directly
 
-- HIGH-2 — SQLite connection uses `check_same_thread=False`
-  - Fix: removed `check_same_thread=False` and restored SQLite default (`check_same_thread=True`) so cross-thread misuse fails fast.
-  - Notes: repository lifecycle remains per-request and is closed at teardown.
+- LOW-2 — Document IPv6 loopback support
+  - Fix: updated `README.md` to explicitly mention `::1` and bracketed IPv6 Host header format.
+
+(LOW-1: unit tests importing private helpers was deemed acceptable; no change.)
 
 ## Implemented changes (high-level)
 - Repository hygiene: ensure SQLite DB is not tracked; default DB path uses a git-ignored local data directory.
-- Local-only robustness: relax overly strict host validation.
+- Local-only robustness: relax overly strict host validation (with robust Host parsing, including IPv6 bracketed forms).
 - Export/Backup: add `GET /export.csv` endpoint.
 - Summary: add monthly totals aggregation and UI page.
 
-## Modified files
-### Code
+## Modified files (this rework)
 - `src/expense_tracker/app.py`
-- `src/expense_tracker/repository.py`
-
-### Tests
-- `tests/unit/test_request_security.py`
-
-(Plus earlier story implementation changes already on branch.)
+- `README.md`
 
 ## Verification (this run)
-- Unit/integration tests: `.venv\\Scripts\\python.exe -m pytest -q` → **257 passed in 2.57s**
-- CLI smoke: `.venv\\Scripts\\python.exe -m expense_tracker --help` → **pass**
-- App smoke check:
-  - Start (background): `FLASK_APP=expense_tracker.app:create_app` `EXPENSE_DB_PATH=data\\smoke.db` `.venv\\Scripts\\python.exe -m flask run --port 5055`
+- Unit/integration tests: `.venv\\Scripts\\python.exe -m pytest -q` → **257 passed in 3.74s**
+- App smoke check (background start + HTTP requests):
+  - Start: `Start-Process ... .venv\\Scripts\\python.exe -m expense_tracker --port 5055`
   - `GET http://127.0.0.1:5055/` → **200 OK**
+  - `GET http://127.0.0.1:5055/export.csv` → **200 OK** (`Content-Type: text/csv; charset=utf-8`)
+  - `GET http://127.0.0.1:5055/summary` → **200 OK**
+  - Stop: `Stop-Process` on matching `expense_tracker --port 5055` processes
 
 ## Notes
 - For browser-addressed IPv6 (`http://[::1]:PORT/`) to work end-to-end, the server must also be bound on IPv6 (e.g., `--host ::1`).
-  - This rework focuses on correct/robust parsing and policy when a bracketed IPv6 Host header is encountered.
+  - This codebase supports parsing/allowing bracketed IPv6 Host headers and whitelists `::1`.

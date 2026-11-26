@@ -41,7 +41,7 @@ Underlying steps (as executed by script):
 - `.venv\Scripts\python -m build -o dist`
 
 ## Test results
-- `pytest -q`: **243 passed**
+- `pytest -q`: **257 passed**
 
 ## Generated artifacts
 Artifacts are written to `dist/`:

@@ -31,7 +31,7 @@ The database file is created on first start. Set `EXPENSE_DB_PATH` to choose its
 EXPENSE_DB_PATH=/path/to/expenses.db .venv/Scripts/python -m expense_tracker
 ```
 
-Only `localhost` / `127.0.0.1` Host headers are accepted. Host and debug mode cannot be configured.
+Only `localhost` / `127.0.0.1` / `::1` Host headers are accepted (including bracketed IPv6 like `[::1]:5000`). Host and debug mode cannot be configured.
 
 ### Test
 ```bash

@@ -12,13 +12,15 @@
 - ETT-131: Monthly totals summary view (repo aggregation + UI)
 
 ## Rework (2026-11-26)
-- Fixed HIGH-1 and HIGH-2 from `docs/review/code_review_report.md`.
+- MED-1: Simplified `_host_is_allowed()` logic (maintainability).
+- LOW-2: Documented IPv6 loopback support in README.
 
 ## Verification
-- Tests: `.venv\\Scripts\\python.exe -m pytest -q`: **PASS** (257 tests, 2.57s)
-- App smoke check (manual):
-  - Start (background): `FLASK_APP=expense_tracker.app:create_app` `EXPENSE_DB_PATH=data\\smoke.db` `.venv\\Scripts\\python.exe -m flask run --port 5055`
+- Tests: `.venv\\Scripts\\python.exe -m pytest -q`: **PASS** (257 passed, 3.74s)
+- App smoke check:
   - `GET /`: **200 OK**
+  - `GET /export.csv`: **200 OK**
+  - `GET /summary`: **200 OK**
 
 ## Blockers
 - None

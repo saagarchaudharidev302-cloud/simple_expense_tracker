@@ -9,7 +9,7 @@ Build completed successfully using `scripts/build.ps1`.
 
 ## Checks
 - Dependencies installed into `.venv/`
-- Tests: **243 passed**
+- Tests: **257 passed**
 - Artifacts created in `dist/`
 
 ## Artifacts
