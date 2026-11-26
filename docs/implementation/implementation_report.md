@@ -1,43 +1,47 @@
 # Implementation Report
 
+Timestamp: 2026-11-26
+Branch: `development`
+
 ## Scope
 Implementation performed per approved requirements and plan:
 - `docs/requirements/approved_requirements.md`
+- `docs/analysis/jira_drafts.md`
 - `docs/plan/implementation_plan.md`
 - `docs/design/*`
 
-## Jira traceability
-- ETT-124: Remove committed DB from git tracking and add ignore rules
-- ETT-125: Align README/config defaults with git-ignored DB location
-- ETT-127: Relax host/port validation policy + tests
-- ETT-129: Implement CSV export endpoint
-- ETT-131: Monthly totals summary view (repo aggregation + UI)
+Mode for this change set: **REWORK** (existing review findings present).
 
-## Rework log (2026-11-26)
-Source: `docs/review/code_review_report.md`
+## Rework log (source: `docs/review/code_review_report.md`)
+### Addressed findings
+- CR-001 (Medium) — Build report says “No build step required” while committed artifacts exist
+  - Clarified in `docs/build/build_report.md` that `dist/` artifacts are not required and are treated as generated output.
+  - `.gitignore` updated to ignore `dist/`.
 
-Resolved:
-- CR-001 (Medium) — clarify build artifact expectations
-  - `dist/` is git-ignored; build report now states artifacts should be generated as needed.
+- CR-002 (Low) — Build report does not capture runtime logs
+  - `docs/build/build_report.md` now redirects stdout/stderr into a git-ignored directory (`output/`).
 
-- CR-002 (Low) — capture runtime logs during build verification
-  - Build report now redirects stdout/stderr to `output/build_app.out.log` and `output/build_app.err.log`.
+- CR-003 (Low) — `build_app.pid` at repo root appears as a run artifact and should be git-ignored
+  - `.gitignore` updated to ignore `*.pid` and runtime output directories.
 
-- CR-003 (Low) — `build_app.pid` at repo root is a run artifact
-  - `.gitignore` already includes `*.pid` / `build_app.pid`; the build report no longer writes PID files.
-  - Removed stray tracked `docs/build/build_app.pid`.
+- CR-004 (Low) — Build docs should align with implementation plan’s verification endpoints
+  - `docs/build/build_report.md` updated to include smoke checks for `/summary` and `/export.csv`.
 
-- CR-004 (Low) — build verification should check key endpoints
-  - Build report verify step checks `/`, `/export.csv`, and `/summary`.
+## Technical changes
+- `.gitignore`
+  - Added/standardized ignore rules for `dist/` (packaging artifacts), runtime logs (`output/`, `logs/`), pid files (`*.pid`), and local databases (`*.db`, `*.sqlite*`, `data/`).
 
-## Modified files (this rework)
+- Git index hygiene
+  - Removed `src/data/expenses.db` from tracking (local file may exist for developers; it should not be committed).
+
+## Files changed
+- `.gitignore`
 - `docs/build/build_report.md`
+- `docs/implementation/implementation_report.md`
+- `docs/implementation/implementation_status.md`
+- (tracked removal) `src/data/expenses.db`
 
-## Verification (this run)
-- Tests: `.venv\\Scripts\\python -m pytest -q` → **257 passed in 2.18s**
-- App smoke check (PowerShell, local):
-  - Start: `.venv\\Scripts\\python -m expense_tracker --port 5005` (background)
-  - `GET http://127.0.0.1:5005/` → **200**
-  - `GET http://127.0.0.1:5005/export.csv` → **200**
-  - `GET http://127.0.0.1:5005/summary` → **200**
-  - Stop: `Stop-Process` via `Get-NetTCPConnection -LocalPort 5005 -State Listen`
+## Verification
+Pending in this session:
+- `python -m pytest`
+- Local smoke check per `docs/build/build_report.md`

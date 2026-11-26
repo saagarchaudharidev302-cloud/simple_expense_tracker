@@ -1,80 +1,65 @@
 # Build Report
 
-Timestamp: 2026-11-26 (local)
-
-## Project
-- Stack: Python + Flask + SQLite
-- Entry point: `python -m expense_tracker`
+## Tech stack
+- Python 3
+- Flask
+- SQLite
 
 ## Install
-```bash
-python -m pip install -r requirements-dev.txt
+```bat
+python -m venv .venv
+python -m pip install -r requirements.txt
 ```
 
 Notes:
-- A local venv is optional. If you want one:
-  - Windows: `python -m venv .venv && .venv\\Scripts\\python -m pip install -r requirements-dev.txt`
-  - Linux/macOS: `python -m venv .venv && .venv/bin/python -m pip install -r requirements-dev.txt`
+- Running in Windows cmd/PowerShell environment; calling `.venv/Scripts/python` directly was not recognized by `cmd` in this runner, so `python` was used.
 
 ## Build
-- No separate build step is required to run the app locally.
-- Packaging artifacts (e.g., `dist/`) are **not** required for local execution and should be treated as generated output.
-  - Repo policy: `dist/` is git-ignored (see `.gitignore`).
+- No separate build step.
 
 ## Start (background)
-Command used (this environment):
-```bash
-python -m expense_tracker --port 5055 > output/build_app.out.log 2> output/build_app.err.log &
+PowerShell was used to start the server in the background and capture the PID.
+
+```powershell
+# start
+powershell -NoProfile -Command "Start-Process -FilePath python -ArgumentList '-m','expense_tracker','--port','8123' -RedirectStandardOutput 'build_stdout.log' -RedirectStandardError 'build_stderr.log' -PassThru | Select-Object -ExpandProperty Id | Out-File -Encoding ascii build_app.pid"
+
+# pid
+type build_app.pid
+
+# verify (poll up to 60s)
+powershell -NoProfile -Command "$u='http://127.0.0.1:8123/'; $ok=$false; for($i=0;$i -lt 30;$i++){ try { $r=Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 $u; if($r.StatusCode -ge 200 -and $r.StatusCode -lt 500){ $ok=$true; break } } catch { Start-Sleep -Seconds 2 } }; if($ok){ 'OK' } else { 'FAIL' ; exit 1 }"
 ```
 
-Logs:
-- `output/build_app.out.log`
-- `output/build_app.err.log`
+### URL/Port
+- URL: http://127.0.0.1:8123/
+- Port: 8123
 
-## App URL / Port
-- URL: http://127.0.0.1:5055/
-- Port: 5055
-
-## Verify
-Poll `/` (2s interval, up to 60s):
-```bash
-for i in {1..30}; do
-  curl -sf http://127.0.0.1:5055/ >/dev/null && break
-  sleep 2
-done
-```
-
-Additional smoke checks (observed HTTP 200):
-- `GET /summary`
-- `GET /export.csv`
-
-Commands used:
-```bash
-curl -sf http://127.0.0.1:5055/summary >/dev/null
-curl -sf http://127.0.0.1:5055/export.csv >/dev/null
-```
+### Logs
+- `build_stdout.log`
+- `build_stderr.log`
 
 ## Stop
-PID discovery (Windows):
-```bat
-netstat -ano | findstr :5055
-```
-Then stop (example):
-```bat
-taskkill /PID <PID> /F
-```
+The PID written by `Start-Process` exited quickly; the listener was owned by a different PID. Stopped the actual listening process by port lookup.
 
-In this run, `netstat` reported PIDs `26024` and `13688` listening on `127.0.0.1:5055`, and both were terminated via `taskkill`.
+```powershell
+# find owning PID for the listening port
+powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort 8123 -State Listen | Select-Object -First 5 | Format-Table -AutoSize"
+
+# stop (example PID from this run: 9732)
+powershell -NoProfile -Command "Stop-Process -Id 9732 -Force"
+
+# confirm port is free
+powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort 8123 -State Listen | Select-Object -First 1"
+```
 
 ## Artifacts
-- Runtime logs:
-  - `output/build_app.out.log`
-  - `output/build_app.err.log`
-- No build artifacts.
+- None (runtime app).
 
-## Failures / Retried Attempts
-1. Attempted venv activation command failed in this environment:
-   - Error: `'.' is not recognized as an internal or external command`
-   Workaround: ran `python -m pip install -r requirements-dev.txt` without activation.
-2. `nohup ... & echo $!` style PID capture returned literal `$!` here.
-   Workaround: discovered PID via `netstat -ano`.
+## Issues encountered / fixes
+1. **`nohup` not available** in this Windows environment.
+   - Fix: Used PowerShell `Start-Process` to run in background.
+2. **PowerShell `Start-Process` cannot redirect stdout and stderr to the same file**.
+   - Fix: Used separate log files `build_stdout.log` and `build_stderr.log`.
+3. **PID mismatch on stop**: PID captured from `Start-Process` did not match the port-owning PID.
+   - Fix: Looked up port owner with `Get-NetTCPConnection` and stopped that PID.

@@ -1,28 +1,45 @@
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
+*$py.class
+
+# C extensions
 *.so
-*.egg-info/
-.eggs/
 
-# Virtual env
-.venv/
-
-# pytest
-.pytest_cache/
-
-# Build artifacts
+# Distribution / packaging
+.Python
 build/
 dist/
-*.whl
+.eggs/
+*.egg-info/
+*.egg
 
-# Runtime artifacts
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+
+# Runtime artifacts / logs
 output/
+logs/
+e2e/logs/
 *.pid
-build_app.pid
+build_*.log
 
-# Local data
-*.sqlite3
+# Local database (never commit)
+data/
 *.db
+*.sqlite
+*.sqlite3
+
+# dotenv
+.env
