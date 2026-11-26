@@ -8,9 +8,13 @@ Timestamp: 2026-11-26 (local)
 
 ## Install
 ```bash
-python -m venv .venv
 python -m pip install -r requirements-dev.txt
 ```
+
+Notes:
+- A local venv is optional. If you want one:
+  - Windows: `python -m venv .venv && .venv\\Scripts\\python -m pip install -r requirements-dev.txt`
+  - Linux/macOS: `python -m venv .venv && .venv/bin/python -m pip install -r requirements-dev.txt`
 
 ## Build
 - No separate build step is required to run the app locally.
@@ -18,58 +22,59 @@ python -m pip install -r requirements-dev.txt
   - Repo policy: `dist/` is git-ignored (see `.gitignore`).
 
 ## Start (background)
-Windows-friendly background start (writes logs under `output/`, which is git-ignored).
-
-Note: On PowerShell, `Start-Process` does not allow `-RedirectStandardOutput` and `-RedirectStandardError` to point to the same file.
-
-```powershell
-New-Item -ItemType Directory -Force -Path output | Out-Null
-Start-Process -FilePath "python" -ArgumentList "-m","expense_tracker" -NoNewWindow `
-  -RedirectStandardOutput "output/build_app.out.log" `
-  -RedirectStandardError "output/build_app.err.log"
+Command used (this environment):
+```bash
+python -m expense_tracker --port 5055 > output/build_app.out.log 2> output/build_app.err.log &
 ```
 
-In this run, the server was started in the background by the shell runner and confirmed listening on port 5000.
+Logs:
+- `output/build_app.out.log`
+- `output/build_app.err.log`
 
 ## App URL / Port
-- URL: http://127.0.0.1:5000/
-- Port: 5000
+- URL: http://127.0.0.1:5055/
+- Port: 5055
 
 ## Verify
 Poll `/` (2s interval, up to 60s):
-```powershell
-$url='http://127.0.0.1:5000/'
-$ok=$false
-for($i=0;$i -lt 30;$i++){
-  try { iwr $url -UseBasicParsing -TimeoutSec 2 | Out-Null; $ok=$true; break }
-  catch { Start-Sleep -Seconds 2 }
-}
-if(-not $ok){ throw "App did not respond" }
+```bash
+for i in {1..30}; do
+  curl -sf http://127.0.0.1:5055/ >/dev/null && break
+  sleep 2
+done
 ```
 
-Additional smoke checks:
-```powershell
-iwr http://127.0.0.1:5000/summary -UseBasicParsing -TimeoutSec 5 | Select -Expand StatusCode
-iwr http://127.0.0.1:5000/export.csv -UseBasicParsing -TimeoutSec 5 | Select -Expand StatusCode
+Additional smoke checks (observed HTTP 200):
+- `GET /summary`
+- `GET /export.csv`
+
+Commands used:
+```bash
+curl -sf http://127.0.0.1:5055/summary >/dev/null
+curl -sf http://127.0.0.1:5055/export.csv >/dev/null
 ```
-Observed: `200` for `/summary` and `/export.csv`.
 
 ## Stop
-Find the listening PID and stop it:
-```powershell
-$appPid=(Get-NetTCPConnection -LocalPort 5000 -State Listen).OwningProcess
-Stop-Process -Id $appPid -Force
+PID discovery (Windows):
+```bat
+netstat -ano | findstr :5055
 ```
+Then stop (example):
+```bat
+taskkill /PID <PID> /F
+```
+
+In this run, `netstat` reported PIDs `26024` and `13688` listening on `127.0.0.1:5055`, and both were terminated via `taskkill`.
 
 ## Artifacts
 - Runtime logs:
   - `output/build_app.out.log`
   - `output/build_app.err.log`
-- No build artifacts committed.
+- No build artifacts.
 
 ## Failures / Retried Attempts
-1. ` .venv/Scripts/python -m pip install ...` failed in this environment with:
-   - `'.venv' is not recognized as an internal or external command`
-   Workaround: used `python -m pip install -r requirements-dev.txt`.
-2. Background PID capture using `nohup ... & echo $!` did not work (returned literal `$!`).
-   Workaround: discover PID via `Get-NetTCPConnection`.
+1. Attempted venv activation command failed in this environment:
+   - Error: `'.' is not recognized as an internal or external command`
+   Workaround: ran `python -m pip install -r requirements-dev.txt` without activation.
+2. `nohup ... & echo $!` style PID capture returned literal `$!` here.
+   Workaround: discovered PID via `netstat -ano`.

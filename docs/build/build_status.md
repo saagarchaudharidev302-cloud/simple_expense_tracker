@@ -1,12 +1,10 @@
 # Build Status
 
-Status: SUCCESS  
-Timestamp: 2026-11-26T13:06:30 (local)
+Status: SUCCESS
 
-## Notes / Issues
-- Used system `python` because `.venv/Scripts/python` was not available on PATH when invoked via the runner shell.
-- First attempt to background the server via `nohup ... &` did not return a usable PID (`$!` literal) in this Windows environment.
-- Captured the actual listening process PID via PowerShell `Get-NetTCPConnection`.
+Timestamp: 2026-11-26 (local)
 
-## Fixes Applied
-- None to application code. Used PowerShell-based PID discovery + stop.
+## Notes
+- App started locally and responded on `http://127.0.0.1:5055/`.
+- Verified key endpoints: `/`, `/summary`, `/export.csv`.
+- Server was stopped after verification to free the port for the Testing Agent.
