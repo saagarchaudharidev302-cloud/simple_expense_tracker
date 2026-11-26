@@ -14,13 +14,13 @@
 ## Rework (2026-11-26)
 - CR-001..CR-004: Address build documentation review findings:
   - Clarified that `dist/` is git-ignored and not required for local runs.
-  - Capture runtime logs to `output/build_app.log`.
-  - Moved PID output to `output/build_app.pid` and ensured `*.pid` is git-ignored.
+  - Capture runtime logs to `output/build_app.out.log` and `output/build_app.err.log`.
+  - Removed stray `docs/build/build_app.pid` artifact.
   - Added smoke verification for `/`, `/export.csv`, `/summary`.
 
 ## Verification
-- Tests: `.venv\\Scripts\\python -m pytest -q`: **PASS** (257 passed, 2.12s)
-- App smoke check: see `docs/build/build_report.md` (PowerShell verify snippet).
+- Tests: `.venv\\Scripts\\python -m pytest -q`: **PASS** (257 passed, 2.18s)
+- App smoke check: **PASS** (`/`, `/summary`, `/export.csv` all 200)
 
 ## Blockers
 - None

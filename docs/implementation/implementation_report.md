@@ -21,25 +21,23 @@ Resolved:
   - `dist/` is git-ignored; build report now states artifacts should be generated as needed.
 
 - CR-002 (Low) — capture runtime logs during build verification
-  - Build report now redirects stdout/stderr to `output/build_app.log`.
+  - Build report now redirects stdout/stderr to `output/build_app.out.log` and `output/build_app.err.log`.
 
-- CR-003 (Low) — PID file at repo root is a run artifact
-  - PID file moved to `output/build_app.pid` and `*.pid` is git-ignored.
-  - Removed tracked `build_app.pid`.
+- CR-003 (Low) — `build_app.pid` at repo root is a run artifact
+  - `.gitignore` already includes `*.pid` / `build_app.pid`; the build report no longer writes PID files.
+  - Removed stray tracked `docs/build/build_app.pid`.
 
 - CR-004 (Low) — build verification should check key endpoints
-  - Build report verify step now checks `/`, `/export.csv`, and `/summary`.
+  - Build report verify step checks `/`, `/export.csv`, and `/summary`.
 
 ## Modified files (this rework)
-- `.gitignore`
 - `docs/build/build_report.md`
-- `docs/review/review_status.md`
 
 ## Verification (this run)
-- Tests: `.venv\\Scripts\\python -m pytest -q` → **257 passed in 2.24s**
-- App smoke check:
-  - Started: `.venv\\Scripts\\python -m expense_tracker --port 8010` (background)
-  - `GET http://127.0.0.1:8010/` → **200**
-  - `GET http://127.0.0.1:8010/export.csv` → **200**
-  - `GET http://127.0.0.1:8010/summary` → **200**
-  - Stopped via `Stop-Process` on the recorded PID.
+- Tests: `.venv\\Scripts\\python -m pytest -q` → **257 passed in 2.18s**
+- App smoke check (PowerShell, local):
+  - Start: `.venv\\Scripts\\python -m expense_tracker --port 5005` (background)
+  - `GET http://127.0.0.1:5005/` → **200**
+  - `GET http://127.0.0.1:5005/export.csv` → **200**
+  - `GET http://127.0.0.1:5005/summary` → **200**
+  - Stop: `Stop-Process` via `Get-NetTCPConnection -LocalPort 5005 -State Listen`

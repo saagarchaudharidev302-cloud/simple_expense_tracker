@@ -13,13 +13,20 @@ python -m pip install -r requirements-dev.txt
 ```
 
 ## Build
-- No separate build step.
+- No separate build step is required to run the app locally.
+- Packaging artifacts (e.g., `dist/`) are **not** required for local execution and should be treated as generated output.
+  - Repo policy: `dist/` is git-ignored (see `.gitignore`).
 
 ## Start (background)
-Windows-friendly background start (writes logs to `build_app.log`):
+Windows-friendly background start (writes logs under `output/`, which is git-ignored).
+
+Note: On PowerShell, `Start-Process` does not allow `-RedirectStandardOutput` and `-RedirectStandardError` to point to the same file.
+
 ```powershell
-# Start in background
-Start-Process -FilePath "python" -ArgumentList "-m","expense_tracker" -NoNewWindow -RedirectStandardOutput "build_app.log" -RedirectStandardError "build_app.log"
+New-Item -ItemType Directory -Force -Path output | Out-Null
+Start-Process -FilePath "python" -ArgumentList "-m","expense_tracker" -NoNewWindow `
+  -RedirectStandardOutput "output/build_app.out.log" `
+  -RedirectStandardError "output/build_app.err.log"
 ```
 
 In this run, the server was started in the background by the shell runner and confirmed listening on port 5000.
@@ -50,13 +57,15 @@ Observed: `200` for `/summary` and `/export.csv`.
 ## Stop
 Find the listening PID and stop it:
 ```powershell
-$pid=(Get-NetTCPConnection -LocalPort 5000 -State Listen).OwningProcess
-Stop-Process -Id $pid -Force
+$appPid=(Get-NetTCPConnection -LocalPort 5000 -State Listen).OwningProcess
+Stop-Process -Id $appPid -Force
 ```
 
 ## Artifacts
-- Runtime log: `build_app.log`
-- No build artifacts.
+- Runtime logs:
+  - `output/build_app.out.log`
+  - `output/build_app.err.log`
+- No build artifacts committed.
 
 ## Failures / Retried Attempts
 1. ` .venv/Scripts/python -m pip install ...` failed in this environment with:
