@@ -1,55 +1,52 @@
 # Build Report
 
 ## Overview
-This report documents the build configuration and the steps executed to produce deployable artifacts for **simple_expense_tracker**.
+This project is a Python (Flask) application packaged via `pyproject.toml`.
 
-- Branch: `development`
-- Build type: Python package build (sdist + wheel)
-- Primary artifacts: `dist/simple_expense_tracker-0.1.0.tar.gz`, `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
+This build configuration generates deployable Python packaging artifacts:
+- Wheel (`.whl`)
+- Source distribution (`.tar.gz`)
 
-## Project structure / stack
-- Language: Python
-- Web framework: Flask
-- Packaging: `pyproject.toml` (PEP 517/518)
-- Test runner: `pytest`
+## Build scripts
+### PowerShell (Windows)
+- `scripts/build.ps1`
 
-## Build prerequisites
-- Python environment with pip
-- Dependencies:
-  - Runtime: `requirements.txt`
-  - Dev/Test: `requirements-dev.txt`
-- Build tooling:
-  - `build` (PEP 517 front-end)
+Responsibilities:
+1. Ensure a virtual environment exists at `.venv/`
+2. Install runtime dependencies (`requirements.txt`)
+3. Install dev dependencies (`requirements-dev.txt`) and `build`
+4. Install the package in editable mode
+5. Run the test suite
+6. Build artifacts into `dist/`
 
-## Build scripts / commands
-The repository already contains `pyproject.toml`; no additional custom build scripts were required.
+### Makefile (optional)
+- `Makefile`
 
-### Install dependencies
-```bash
-python -m pip install -r requirements.txt -r requirements-dev.txt
+Note: `make` is not available in the current Windows shell environment, so `scripts/build.ps1` is the primary reusable build entrypoint here.
+
+## Build commands executed
+From repository root:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
-### Run tests (pre-build verification)
-```bash
-python -m pytest -q
-```
+Underlying steps (as executed by script):
+- `python -m venv .venv`
+- `.venv\Scripts\python -m pip install -r requirements.txt`
+- `.venv\Scripts\python -m pip install -r requirements-dev.txt`
+- `.venv\Scripts\python -m pip install -e .`
+- `.venv\Scripts\python -m pip install build`
+- `.venv\Scripts\python -m pytest -q`
+- `.venv\Scripts\python -m build -o dist`
 
-### Build artifacts
-```bash
-python -m pip install -U build
-python -m build
-```
-
-## Execution results
-- Dependency install: OK
-- Tests: **243 passed**
-- Build: **SUCCESS**
+## Test results
+- `pytest -q`: **243 passed**
 
 ## Generated artifacts
-Artifacts are generated under `dist/`:
-- `dist/simple_expense_tracker-0.1.0.tar.gz` (source distribution)
-- `dist/simple_expense_tracker-0.1.0-py3-none-any.whl` (universal wheel)
+Artifacts are written to `dist/`:
+- `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
+- `dist/simple_expense_tracker-0.1.0.tar.gz`
 
-## Notes
-- A set of approved SDLC documentation snapshots was added to `docs/` in commit `6a86da4`.
-- There is a local working-tree modification at `.claude/worktrees/review-fixes` which appears unrelated to the application build and is **not** committed.
+## Notes / Known issues
+- `make` is not available in this environment (`'make' is not recognized...`). Use `scripts/build.ps1` on Windows.

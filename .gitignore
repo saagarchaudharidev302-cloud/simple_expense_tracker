@@ -1,71 +1,36 @@
-# --- Secrets ---
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.crt
-*.p12
-secrets/
-credentials.json
-
-# --- Claude Code local overrides ---
-.claude/settings.local.json
-CLAUDE.local.md
-
-# --- Claude worktrees (local-only) ---
-.claude/worktrees/
-
-# --- Python ---
-.venv/
-venv/
-env/
-ENV/
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
 
-# --- Caches ---
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.cache/
-.hypothesis/
+# C extensions
+*.so
 
-# --- Test / coverage ---
-.coverage
-.coverage.*
-htmlcov/
-coverage.xml
-.tox/
-.nox/
-
-# --- Build artifacts ---
-/build/
-/dist/
+# Distribution / packaging
+.Python
+build/
+dist/
 *.egg-info/
-*.egg
 .eggs/
-node_modules/
 
-# --- Generated output (keep the directory) ---
-output/*
-!output/.gitkeep
+# Virtual environments
+.venv/
+venv/
+ENV/
 
-# --- Logs ---
-*.log
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
 
-# --- IDE / editor ---
-.idea/
+# IDE
 .vscode/
-*.swp
-*.swo
-*~
+.idea/
 
-# --- OS ---
+# OS
 .DS_Store
 Thumbs.db
-Desktop.ini
 
-# --- Application data ---
-data/
+# Local agent/worktree artifacts
+.claude/worktrees/
+

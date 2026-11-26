@@ -1,19 +1,21 @@
 # Build Status
 
-- Date: 2026-11-25
+- Date: 2026-11-26
 - Branch: `development`
 - Status: **SUCCESS**
 
-## Checks executed
-- Install dependencies: `python -m pip install -r requirements.txt -r requirements-dev.txt`
-- Test suite: `python -m pytest -q` → **243 passed**
-- Package build: `python -m build` → **sdist + wheel generated**
+## Summary
+Build completed successfully using `scripts/build.ps1`.
+
+## Checks
+- Dependencies installed into `.venv/`
+- Tests: **243 passed**
+- Artifacts created in `dist/`
 
 ## Artifacts
-- `dist/simple_expense_tracker-0.1.0.tar.gz`
 - `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
+- `dist/simple_expense_tracker-0.1.0.tar.gz`
 
-## Issues / risks
-- Working tree shows an unrelated modified path: `.claude/worktrees/review-fixes`.
-  - Not required for build.
-  - Not committed.
+## Issues encountered
+- `make` not available in current Windows environment.
+  - Resolution: added `scripts/build.ps1` and used it as the primary build entrypoint.
