@@ -1,62 +1,56 @@
 # Build Report
 
-## Tech stack
-- Python (venv)
-- Flask web app
-- Packaging via `pyproject.toml` (setuptools)
+## Environment
+- OS: Windows
+- Python: `.venv\\Scripts\\python.exe`
 
-## Install
+## Tech stack
+- Python + Flask (runtime)
+- pytest (dev)
+
+## Commands used
+### Install
 ```bat
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 ```
 
-## Build
-Artifacts produced in `dist/`:
-```bat
-.venv\Scripts\python -m build
-```
-- `dist/simple_expense_tracker-0.1.0.tar.gz`
-- `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
+### Build
+- No build step required to run the app locally.
+- Packaging artifacts already present:
+  - `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
+  - `dist/simple_expense_tracker-0.1.0.tar.gz`
 
-## Start
-Start command used (background):
+### Start (background)
 ```bat
-start /B "expense_tracker" .venv\Scripts\python.exe -m expense_tracker --port 5056 > build_app.log 2> build_app.err.log
+powershell -NoProfile -Command "$p=Start-Process -PassThru -WindowStyle Hidden -FilePath .venv\Scripts\python.exe -ArgumentList '-m','expense_tracker','--port','8006'; $p.Id | Out-File -Encoding ascii build_app.pid"
 ```
 
-PID recording:
-- A pre-existing `build_app.pid` file was overwritten with the PID observed for the background process.
-- Note: `start /B` does not reliably expose the child PID; for cleanup, the port owner PIDs were determined via `netstat`.
+### Verify (poll up to 60s)
+```bat
+powershell -NoProfile -Command "for($i=0;$i -lt 30;$i++){ try { $r=Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8006/ -TimeoutSec 2; if($r.StatusCode -eq 200){ Write-Host 'OK'; exit 0 } } catch {} Start-Sleep -Seconds 2 }; Write-Host 'NO'; exit 1"
+```
+
+### Stop
+```bat
+powershell -NoProfile -Command "$appPid=[int](Get-Content build_app.pid); Stop-Process -Id $appPid -Force"
+```
 
 ## App URL / Port
-- URL: http://127.0.0.1:5056/
-- Port: 5056
+- URL: http://127.0.0.1:8006/
+- Port: 8006
 
-## Verification
-Polled endpoints:
+## Start command for reuse
 ```bat
-curl -sf http://127.0.0.1:5056/
-curl -sf http://127.0.0.1:5056/export.csv
+.venv\Scripts\python -m expense_tracker --port 8006
 ```
-Results: both returned successfully.
 
-## Stop
-```bat
-taskkill /PID <pid> /T /F
-for /f "tokens=5" %a in ('netstat -ano ^| findstr ":5056" ^| findstr LISTENING') do @echo PID=%a
-taskkill /PID 7208 /F
-taskkill /PID 13628 /F
-```
+## Artifacts
+- `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
+- `dist/simple_expense_tracker-0.1.0.tar.gz`
 
 ## Issues encountered / fixes
-1) **PowerShell Start-Process timed out** (tool call timeout in this environment)
-   - Attempted:
-     - `powershell -NoProfile -Command "Start-Process ..."`
-   - Fix: switched to `start /B` for background launch.
-
-2) **Port 5056 still listening after killing the first PID**
-   - Fix: identified remaining listener PIDs with `netstat -ano | findstr ":5056"` and terminated them.
+- PowerShell parsing error when using `||` to create `docs/build` directory.
+  - Fix: used PowerShell `if(!(Test-Path ...)) { New-Item ... }`.
 
 ## Logs
-- `build_app.log`
-- `build_app.err.log`
+- None captured (app started without stdout/stderr redirection). If needed, wrap Start-Process with `-RedirectStandardOutput build_app.log -RedirectStandardError build_app.log`.
