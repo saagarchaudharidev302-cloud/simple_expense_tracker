@@ -16,7 +16,7 @@ Implementation performed per approved requirements and plan:
 ## Implemented changes (high-level)
 - Repository hygiene: ensure SQLite DB is not tracked; default DB path uses a git-ignored local data directory.
 - Local-only robustness: relax overly strict host validation.
-- Export/Backup: add `GET /export.csv` endpoint with filters.
+- Export/Backup: add `GET /export.csv` endpoint.
 - Summary: add monthly totals aggregation and UI page.
 
 ## Modified files
@@ -39,10 +39,15 @@ Implementation performed per approved requirements and plan:
 - tests/unit/test_request_security.py
 - docs/development/development_log.md
 
-## Verification
-- Pytest: `243 passed`
-- CLI help (post editable install): `python -m expense_tracker --help` works.
+## Verification (this run)
+- Tests: `.venv\\Scripts\\python.exe -m pytest -q` → **243 passed in 3.64s**
+- App smoke check:
+  - Start: `.venv\\Scripts\\python.exe -m expense_tracker --port 5055`
+  - `GET /` → **200 OK**
+  - `GET /export.csv` → **200 OK** (`Content-Type: text/csv; charset=utf-8`)
+  - `GET /summary` → **200 OK**
 
 ## Notes
-- This repository already contained completed implementation for the approved enhancements (see `state.md`).
-- This report records current verified status and provides traceability.
+- The repository already contained the completed implementation for the approved enhancements (per `state.md`).
+- This report captures current verification results and traceability.
+- Working tree contains untracked local artifacts (`data/`, `src/data/`, `docs/review/`, `output/pr-description.md`) which should remain uncommitted.

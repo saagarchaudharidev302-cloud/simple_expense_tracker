@@ -12,12 +12,16 @@
 - ETT-131: Monthly totals summary view (repo aggregation + UI)
 
 ## Verification
-- `.venv\Scripts\python -m pytest -q`: **PASS** (243 tests)
-- `.venv\Scripts\python -m expense_tracker --help`: **PASS** (after `pip install -e .`)
+- Tests: `.venv\\Scripts\\python.exe -m pytest -q`: **PASS** (243 tests, 3.64s)
+- App smoke check (manual):
+  - Start: `.venv\\Scripts\\python.exe -m expense_tracker --port 5055`
+  - `GET /`: **200 OK**
+  - `GET /export.csv`: **200 OK** (`Content-Type: text/csv; charset=utf-8`)
+  - `GET /summary`: **200 OK**
 
 ## Blockers
 - None
 
 ## Follow-ups
-- Working tree currently has uncommitted changes unrelated to approved work: `.claude/worktrees/review-fixes` and untracked `docs/review/`.
-  - Recommend confirming whether these are intentional artifacts; if not, revert/remove before final packaging.
+- Repo has **untracked** local artifacts in working tree: `data/`, `src/data/`, `docs/review/`, `output/pr-description.md`.
+  - Recommend keeping these untracked and/or adding appropriate `.gitignore` entries if they are developer-local artifacts.
