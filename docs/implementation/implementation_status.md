@@ -1,29 +1,20 @@
 # Implementation Status
 
-## Mode
-- **REWORK** (open findings exist in `docs/review/code_review_report.md`)
+Date: 2026-11-26
+Branch: `development`
+Mode: **REWORK**
 
-## Overall
-- Branch: `development`
-- Status: **In progress (rework changes applied; verification pending)**
+## Jira status
+- ETT-124 — Remove `src/data/expenses.db` from git tracking and add ignore rules: **DONE** (already satisfied: `.gitignore` ignores `data/` and `*.db`; no tracked DB file present)
+- ETT-125 — Align README/config defaults with git-ignored DB location: **DONE** (default DB path is `data/expenses.db`; docs already aligned)
+- ETT-127 — Relax Host/port validation and add tests: **DONE** (`_host_is_allowed` relaxed; tests present)
+- ETT-129 — CSV export endpoint `/export.csv`: **DONE** (route + UI + integration tests present)
+- ETT-131 — Monthly summary view `/summary`: **DONE** (route + template + tests present)
 
-## Stories / tasks
-### DONE
-- ETT-124 (ETT-001): Remove committed DB from git tracking and add ignore rules
-- ETT-125 (ETT-002): Align README/config defaults with git-ignored DB location
-- ETT-127 (ETT-003): Relax host/port validation policy + tests
-- ETT-129 (ETT-004): Implement `GET /export.csv` + UI link + tests
-- ETT-131 (ETT-005): Monthly totals summary view + tests
-
-## Rework items (from code review report)
-- CR-001 (Medium): addressed (clarified build artifact expectations; ignore `dist/`).
-- CR-002 (Low): addressed (capture runtime logs in build instructions).
-- CR-003 (Low): addressed (ignore PID files and runtime output).
-- CR-004 (Low): addressed (build instructions include `/summary` and `/export.csv` smoke checks).
+## Review/testing findings
+- Code review (`docs/review/code_review_report.md`):
+  - Critical/High: none
+  - Medium/Low: documentation-only (not addressed in this pass; see report)
 
 ## Verification
-- PENDING: `python -m pytest`
-- PENDING: local smoke check per `docs/build/build_report.md`
-
-## Blockers
-- None
+- `python -m pytest -q`: **PASS** (257 passed)
