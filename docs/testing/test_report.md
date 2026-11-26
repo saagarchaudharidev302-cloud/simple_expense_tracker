@@ -1,79 +1,73 @@
-# Test Report — Simple Expense Tracker Enhancements
+# Test Report
 
-Date: 2026-11-25
-Branch: development
+Date: 2026-11-26  
+Branch: `development`
 
-## Test Order (per `docs/jira/jira_mapping.md`)
-1. **ENH-001 — Monthly Summary / Reports Dashboard**
-2. **ENH-002 — CSV Export / Import (Data Portability)**
+## Scope
+Validation of implemented stories/features as described in:
+- `docs/analysis/jira_drafts.md`
+- `docs/plan/implementation_plan.md`
+- `docs/design/`
 
-Note: Only the items implemented in the approved scope were executed (Monthly Summary + CSV Export). CSV Import remains out of scope.
+Primary feature areas covered by existing automated tests:
+- Repository path/initialization behavior and errors
+- Validation logic (inputs, filtering)
+- Web routes and security/error handling
+- Export/reporting behaviors (where present in integration suite)
 
----
+## Test execution
 
-## Summary
-All in-scope automated unit/integration tests executed successfully.
-
----
-
-## ENH-001 — Monthly Summary / Reports Dashboard
-### Automated coverage
-- Integration: `tests/integration/test_summary_page.py` → **PASS**
-- Supporting unit/integration tests for repository/service aggregation and security → **PASS**
-
-### Runtime smoke check
-- Verified CLI help renders:
-  - Command: `python -m expense_tracker --help`
-  - Result: **PASS**
-
----
-
-## ENH-002 — CSV Export / Import (Data Portability)
-### Automated coverage
-- Integration: `tests/integration/test_export_csv.py` → **PASS**
-- Validation/security behavior exercised via existing integration tests → **PASS**
-
----
-
-## Automated Test Execution (Full Suite)
+### Automated tests (pytest)
 Command:
 ```bash
-python -m pytest -q
+.venv\Scripts\python -m pytest -q
 ```
-
 Result:
 - **243 passed**
-- **17 warnings** (`DeprecationWarning` from third-party dependency `langsmith`)
-- Duration: **9.80s**
+- Duration: **2.22s**
 
-Raw output excerpt:
+Raw output:
 ```
-243 passed, 17 warnings in 9.80s
-```
-
----
-
-## Additional Runtime Smoke Checks
-### CLI
-Command:
-```bash
-python -m expense_tracker --help
+243 passed in 2.22s
 ```
 
-Result: **PASS** (CLI help rendered)
+## Acceptance-level scenarios (Gherkin)
+These scenarios are used as QA acceptance checks (mapped to existing integration/unit coverage where possible).
 
-### Web server start (informational)
-Starting the web server (`python -m expense_tracker --port <port>`) is a long-running process and the automation runner will not wait for it to exit.
-No server-start failure was observed in prior Development verification; it simply does not terminate on its own.
+### Feature: Data storage path
+- Scenario: Uses default SQLite DB in project directory when no override is provided
+  - Given the app is started with no DB path environment/config override
+  - When the repository is initialized
+  - Then the database file is created/used under the project directory
 
----
+- Scenario: Uses configured DB path when provided
+  - Given a valid DB path is configured
+  - When the app initializes
+  - Then it uses that path and creates the DB if missing
 
-## Coverage Notes
-- The repository currently relies on pytest unit/integration coverage under `tests/`.
-- No Playwright/browser UI tests were executed because Playwright is not installed and is not listed in `requirements-dev.txt`.
+### Feature: Host validation
+- Scenario: Accepts common local development hosts
+  - Given the user runs the app on localhost or 127.0.0.1
+  - When the app validates the host
+  - Then it allows the request
 
----
+- Scenario: Rejects invalid Host header values
+  - Given a request with an invalid Host header
+  - When host validation runs
+  - Then the request is rejected with an error
 
-## Risks / Follow-ups
-- If UI regression coverage is desired, add browser-based tests in a future **approved** scope.
-- Track third-party `langsmith` deprecation warnings to avoid future Python 3.16 breakage.
+### Feature: CSV export
+- Scenario: Export returns CSV with correct headers
+  - Given there are expenses stored
+  - When the user requests CSV export
+  - Then the response is `text/csv` and includes expected columns
+
+### Feature: Monthly summary
+- Scenario: Monthly summary shows totals grouped by month
+  - Given multiple expenses across different months
+  - When the user views the monthly summary
+  - Then totals are grouped by month and summed correctly
+
+## Notes / gaps
+- This repo currently relies on pytest unit/integration tests. There is no Playwright/E2E harness present.
+- If browser-level testing is required, add Playwright as a separate approved change (not introduced here to avoid new dependencies).
