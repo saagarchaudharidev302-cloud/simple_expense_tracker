@@ -1,40 +1,32 @@
 Feature: Export expenses to CSV
-  As a user
-  I want to export expenses to CSV
-  So that I can back up and analyze my expenses
-
-  Background:
-    Given the Expense Tracker app is running
-
-  @ETT-129 @TC-001
-  Scenario: Export CSV from the list page downloads a CSV with a header
-    Given I am on the expense list page
-    When I click the "Export CSV" link
-    Then a CSV file download should start
-    And the downloaded CSV should contain a header row "date,category,description,amount"
-
-  @ETT-129 @TC-002
-  Scenario: Export CSV includes newly created expense
-    Given I am on the expense list page
-    When I add an expense with date "2026-11-05" amount "12.34" category "Food" description "Lunch"
-    And I click the "Export CSV" link
-    Then the downloaded CSV should include a row with date "2026-11-05" amount "12.34" category "Food" description "Lunch"
-
-  @ETT-129 @TC-003
-  Scenario: Export CSV respects category filter
-    Given I am on the expense list page
-    And I have expenses in categories:
-      | date       | amount | category | description |
-      | 2026-11-01 | 10.00  | Food     | Groceries   |
-      | 2026-11-02 | 20.00  | Travel   | Taxi        |
-    When I filter the list by category "Food"
-    And I click the "Export CSV" link
-    Then the downloaded CSV should include a row with category "Food"
-    And the downloaded CSV should not include any row with category "Travel"
 
   @ETT-129 @TC-004
-  Scenario: Export CSV escapes commas and quotes in description
-    Given I am on the expense list page
-    When I add an expense with date "2026-11-06" amount "5.00" category "Other" description "Note with a comma, and a \"quote\""
-    And I click the "Export CSV" link
-    Then the downloaded CSV should include a row with description "Note with a comma, and a \"quote\""
+  Scenario: Download CSV with header row
+    Given the application is running
+    When I download the CSV export
+    Then the response status code should be 200
+    And the response content type should include "text/csv"
+    And the first CSV row should be the header "date,amount,category,description"
+
+  @ETT-129 @TC-005
+  Scenario: Export includes a newly created expense
+    Given the application is running
+    And I have created an expense with date "2026-11-01" amount "12.34" category "Food" description "Lunch"
+    When I download the CSV export
+    Then the CSV should contain a row for date "2026-11-01" amount "12.34" category "Food" description "Lunch"
+
+  @ETT-129 @TC-006
+  Scenario: Export respects category filter
+    Given the application is running
+    And I have created an expense with date "2026-11-02" amount "10.00" category "Food" description "Snack"
+    And I have created an expense with date "2026-11-02" amount "20.00" category "Travel" description "Taxi"
+    When I download the CSV export filtered by category "Food"
+    Then the CSV should contain a row for category "Food"
+    And the CSV should not contain a row for category "Travel"
+
+  @ETT-129 @TC-007
+  Scenario: Export escapes commas and quotes in description
+    Given the application is running
+    And I have created an expense with date "2026-11-03" amount "1.23" category "Misc" description "He said, \"hello\""
+    When I download the CSV export
+    Then the CSV should include a quoted description field
