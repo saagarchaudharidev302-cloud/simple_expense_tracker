@@ -35,6 +35,10 @@ e2e/logs/
 *.pid
 build_*.log
 
+# Build docs (should be committed)
+!docs/build/
+!docs/build/**
+
 # Local database (never commit)
 data/
 *.db
