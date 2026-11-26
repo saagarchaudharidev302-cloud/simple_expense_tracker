@@ -3,50 +3,52 @@
 ## Overview
 This project is a Python (Flask) application packaged via `pyproject.toml`.
 
-This build configuration generates deployable Python packaging artifacts:
-- Wheel (`.whl`)
-- Source distribution (`.tar.gz`)
+## Tech stack
+- Python
+- Flask
+- SQLite (local file)
 
-## Build scripts
-### PowerShell (Windows)
-- `scripts/build.ps1`
-
-Responsibilities:
-1. Ensure a virtual environment exists at `.venv/`
-2. Install runtime dependencies (`requirements.txt`)
-3. Install dev dependencies (`requirements-dev.txt`) and `build`
-4. Install the package in editable mode
-5. Run the test suite
-6. Build artifacts into `dist/`
-
-### Makefile (optional)
-- `Makefile`
-
-Note: `make` is not available in the current Windows shell environment, so `scripts/build.ps1` is the primary reusable build entrypoint here.
-
-## Build commands executed
-From repository root:
-
+## Install / Build / Start
+### Install dependencies
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build.ps1
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
 ```
 
-Underlying steps (as executed by script):
-- `python -m venv .venv`
-- `.venv\Scripts\python -m pip install -r requirements.txt`
-- `.venv\Scripts\python -m pip install -r requirements-dev.txt`
-- `.venv\Scripts\python -m pip install -e .`
-- `.venv\Scripts\python -m pip install build`
-- `.venv\Scripts\python -m pytest -q`
-- `.venv\Scripts\python -m build -o dist`
+### Build step
+No separate build step is required to run the app locally.
 
-## Test results
-- `pytest -q`: **257 passed**
+(Optional packaging build, if needed)
+```powershell
+.\.venv\Scripts\python -m pip install build
+.\.venv\Scripts\python -m build -o dist
+```
 
-## Generated artifacts
-Artifacts are written to `dist/`:
-- `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
-- `dist/simple_expense_tracker-0.1.0.tar.gz`
+### Start command (background)
+```powershell
+$p = Start-Process -FilePath .\.venv\Scripts\python.exe -ArgumentList '-m','expense_tracker','--port','5056' -PassThru -WindowStyle Hidden
+$p.Id | Out-File -Encoding ascii build_app.pid
+```
 
-## Notes / Known issues
-- `make` is not available in this environment (`'make' is not recognized...`). Use `scripts/build.ps1` on Windows.
+- PID file: `build_app.pid`
+
+### App URL and port
+- URL: `http://127.0.0.1:5056/`
+- Port: `5056`
+
+## Verification
+Polled the app for up to 60 seconds (every ~2 seconds) until it responded:
+```powershell
+Invoke-WebRequest -UseBasicParsing http://127.0.0.1:5056/
+```
+Result: **200 OK**
+
+## Stop command
+```powershell
+$p = Get-Content build_app.pid
+Stop-Process -Id ([int]$p) -Force
+```
+
+## Notes / Issues
+- PowerShell variable name `$pid` is reserved/read-only; using it caused:
+  - `Cannot overwrite variable PID because it is read-only or constant.`
+  - Fix: use `$p` (or any other variable name) instead.

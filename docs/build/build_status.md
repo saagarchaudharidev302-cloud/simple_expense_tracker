@@ -1,21 +1,14 @@
 # Build Status
 
 - Date: 2026-11-26
+- Time: 11:35 (local)
 - Branch: `development`
 - Status: **SUCCESS**
 
 ## Summary
-Build completed successfully using `scripts/build.ps1`.
-
-## Checks
-- Dependencies installed into `.venv/`
-- Tests: **257 passed**
-- Artifacts created in `dist/`
-
-## Artifacts
-- `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
-- `dist/simple_expense_tracker-0.1.0.tar.gz`
+- Dependencies installed successfully.
+- App starts and responds locally.
 
 ## Issues encountered
-- `make` not available in current Windows environment.
-  - Resolution: added `scripts/build.ps1` and used it as the primary build entrypoint.
+- PowerShell reserved variable name collision when attempting to use `$pid` for process id.
+  - Resolution: used a non-reserved variable name (`$p`) when stopping the process.
