@@ -1,42 +1,50 @@
 # Implementation Report — Simple Expense Tracker
 
-Date: 2026-11-26
-Branch: `development`
 Mode: **REWORK**
+Branch: `development`
 
-## Scope / inputs
+## Inputs used
 - Jira drafts: `docs/analysis/jira_drafts.md`
 - Approved plan: `docs/plan/implementation_plan.md`
-- Approved designs: `docs/design/*`
-- Code review findings: `docs/review/code_review_report.md` (no Critical/High)
+- Review findings: `docs/review/code_review_report.md`
 
-## Work performed
-No application code changes were required in this pass.
+## Work completed
 
-After inspecting the repository, the approved plan items were already implemented:
-- DB hygiene: DB artifacts are git-ignored and no committed DB file is present.
-- Host validation relaxation: implemented with unit coverage.
-- CSV export: `/export.csv` route exists with UI affordance and tests.
-- Monthly summary: `/summary` route and template exist with tests.
+### ETT-124 — Repository hygiene: remove committed SQLite database & standardize local data path
+- Confirmed repository ignore rules already prevent committing local SQLite state:
+  - `.gitignore` ignores: `data/`, `*.db`, `*.sqlite`, `*.sqlite3` (and runtime artifacts like `output/`, `*.pid`).
+- Confirmed `src/data/expenses.db` is **not** tracked in git index.
+- Added `data/.gitkeep` so the default DB directory exists in a fresh clone (DB itself remains local-only and git-ignored).
 
-## Verification results
-- Tests: `python -m pytest -q`
-  - Result: **PASS** (257 passed)
+### ETT-127 — Relax overly strict Host/port validation
+- No changes required: current implementation in `src/expense_tracker/app.py` already:
+  - allows `localhost`, `127.0.0.1`, and `::1` regardless of port;
+  - handles bracketed IPv6 hosts; and
+  - includes unit tests in `tests/unit/test_request_security.py`.
 
-## Review findings disposition
-- `CR-001` (Medium), `CR-002` (Low), `CR-003` (Low), `CR-004` (Low)
-  - These are documentation-focused findings against `docs/build/build_report.md` and do not block functionality.
-  - Not changed in this pass since the requested priority was Critical/High only; can be addressed as a follow-up documentation chore.
+### ETT-129 — Export/Backup expenses (CSV)
+- No changes required: current implementation already includes:
+  - `GET /export.csv` route in `src/expense_tracker/web.py` using `csv` module;
+  - Export link preserving filters in `src/expense_tracker/templates/list.html`;
+  - Integration tests in `tests/integration/test_export_csv.py`.
 
-## Files modified
+### ETT-131 — Monthly totals summary view
+- No changes required: current implementation already includes:
+  - repository aggregation query `monthly_totals()` in `src/expense_tracker/repository.py`;
+  - service mapping `monthly_summary()` in `src/expense_tracker/service.py`;
+  - `GET /summary` route and navigation link (`src/expense_tracker/web.py`, `src/expense_tracker/templates/base.html`);
+  - template `src/expense_tracker/templates/summary.html`;
+  - integration test `tests/integration/test_summary_page.py`.
+
+## Modified files
+- `data/.gitkeep`
 - `docs/implementation/implementation_checkpoint.md`
-- `docs/implementation/implementation_status.md`
 - `docs/implementation/implementation_report.md`
+- `docs/implementation/implementation_status.md`
 
-## Run instructions
-- Install deps: `pip install -r requirements-dev.txt`
-- Run tests: `python -m pytest -q`
-- Run app (example): `python -m expense_tracker`
+## Verification
+- PENDING: run `python -m pytest` (one pass). If failures occur, perform at most one fix pass and re-run.
 
-## Jira traceability
-- ETT-124, ETT-125, ETT-127, ETT-129, ETT-131: already present in codebase; verified via tests.
+## Open items
+- **ETT-125**: README/.env.example alignment to mention `EXPENSE_DB_PATH` and default `data/expenses.db` (README already documents this; `.env.example` intentionally contains no variables—confirm whether to add an optional documented variable line).
+- Code review findings (Medium/Low) regarding build documentation were not addressed in this implementation pass because they are documentation-only and not part of Critical/High rework scope.
