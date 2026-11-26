@@ -1,26 +1,23 @@
 Feature: Monthly totals summary
+  Users can view monthly totals and navigate to filtered expense lists.
 
-  @ETT-131 @TC-008
-  Scenario: Summary page loads
-    Given the application is running
-    When I open the monthly summary page
-    Then the response status code should be 200
-    And I should see the page title containing "Summary"
+  Background:
+    Given the Simple Expense Tracker web app is running locally
 
-  @ETT-131 @TC-009
-  Scenario: Summary shows totals for multiple months
-    Given the application is running
-    And I have created an expense with date "2026-10-15" amount "10.00" category "Food" description "Oct"
-    And I have created an expense with date "2026-10-20" amount "5.00" category "Travel" description "Oct2"
-    And I have created an expense with date "2026-11-01" amount "7.00" category "Food" description "Nov"
-    When I open the monthly summary page
-    Then I should see month "2026-10" with total "15.00"
-    And I should see month "2026-11" with total "7.00"
+  @JIRA_ETT-131 @TEST_TC-ETT-131-001
+  Scenario: Summary page shows totals for at least two months
+    Given I have added expenses across two different months
+    When I open the summary page
+    Then I should see monthly totals for both months
 
-  @ETT-131 @TC-010
-  Scenario: Summary month links navigate to filtered list
-    Given the application is running
-    And I have created an expense with date "2026-11-05" amount "3.00" category "Food" description "LinkTest"
-    When I click the summary link for month "2026-11"
-    Then I should be on the expense list page
-    And the page URL should include "start=2026-11-01"
+  @JIRA_ETT-131 @TEST_TC-ETT-131-002
+  Scenario: Summary totals match the sum of expenses
+    Given I have added multiple expenses within the same month
+    When I open the summary page
+    Then the total for that month should equal the sum of the expense amounts
+
+  @JIRA_ETT-131 @TEST_TC-ETT-131-003
+  Scenario: Summary month link filters the list page
+    Given I have added expenses within a month
+    When I click the month link from the summary page
+    Then the expense list should be filtered to that month

@@ -1,20 +1,20 @@
 Feature: Local-only host validation
-  The application should only accept requests that resolve to local hostnames.
+  The application must remain local-only while avoiding false rejections for valid local Host headers.
 
-  @ETT-127 @TC-001
-  Scenario: Allow localhost with any port
-    Given the application is running
-    When I request the home page with Host header "localhost:9999"
-    Then the response status code should be 200
+  Background:
+    Given the Simple Expense Tracker web app is running locally
 
-  @ETT-127 @TC-002
-  Scenario: Allow 127.0.0.1 with any port
-    Given the application is running
-    When I request the home page with Host header "127.0.0.1:1234"
-    Then the response status code should be 200
+  @JIRA_ETT-127 @TEST_TC-ETT-127-001
+  Scenario: Allow localhost with a different port in Host header
+    When I open the home page using a localhost Host header with a non-matching port
+    Then the page should load successfully
 
-  @ETT-127 @TC-003
-  Scenario: Reject non-local host
-    Given the application is running
-    When I request the home page with Host header "example.com"
-    Then the response status code should be 400
+  @JIRA_ETT-127 @TEST_TC-ETT-127-002
+  Scenario: Allow 127.0.0.1 with a different port in Host header
+    When I open the home page using a 127.0.0.1 Host header with a non-matching port
+    Then the page should load successfully
+
+  @JIRA_ETT-127 @TEST_TC-ETT-127-003
+  Scenario: Reject non-local Host header
+    When I open the home page using a non-local Host header
+    Then I should see a 400 Bad Request response

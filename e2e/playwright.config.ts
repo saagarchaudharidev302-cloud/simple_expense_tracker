@@ -15,7 +15,8 @@ export default defineConfig({
   ],
   outputDir: 'test-results/artifacts',
   use: {
-    baseURL: process.env.BASE_URL || 'http://127.0.0.1:5056',
+    // Build report documents running on 8123. Override via BASE_URL.
+    baseURL: process.env.BASE_URL || 'http://127.0.0.1:8123',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     video: 'retain-on-failure',

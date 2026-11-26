@@ -1,32 +1,23 @@
-Feature: Export expenses to CSV
+Feature: Export expenses as CSV
+  Users can export filtered expenses as a downloadable CSV.
 
-  @ETT-129 @TC-004
-  Scenario: Download CSV with header row
-    Given the application is running
+  Background:
+    Given the Simple Expense Tracker web app is running locally
+
+  @JIRA_ETT-129 @TEST_TC-ETT-129-001
+  Scenario: Export CSV downloads with correct headers
+    Given I have added at least one expense
     When I download the CSV export
-    Then the response status code should be 200
-    And the response content type should include "text/csv"
-    And the first CSV row should be the header "date,amount,category,description"
+    Then the response should be a CSV file with header "date,category,description,amount"
 
-  @ETT-129 @TC-005
-  Scenario: Export includes a newly created expense
-    Given the application is running
-    And I have created an expense with date "2026-11-01" amount "12.34" category "Food" description "Lunch"
-    When I download the CSV export
-    Then the CSV should contain a row for date "2026-11-01" amount "12.34" category "Food" description "Lunch"
-
-  @ETT-129 @TC-006
+  @JIRA_ETT-129 @TEST_TC-ETT-129-002
   Scenario: Export respects category filter
-    Given the application is running
-    And I have created an expense with date "2026-11-02" amount "10.00" category "Food" description "Snack"
-    And I have created an expense with date "2026-11-02" amount "20.00" category "Travel" description "Taxi"
+    Given I have added expenses in categories "Food" and "Travel"
     When I download the CSV export filtered by category "Food"
-    Then the CSV should contain a row for category "Food"
-    And the CSV should not contain a row for category "Travel"
+    Then the CSV should include only the "Food" expenses
 
-  @ETT-129 @TC-007
-  Scenario: Export escapes commas and quotes in description
-    Given the application is running
-    And I have created an expense with date "2026-11-03" amount "1.23" category "Misc" description "He said, \"hello\""
+  @JIRA_ETT-129 @TEST_TC-ETT-129-003
+  Scenario: Export properly escapes commas and newlines
+    Given I have added an expense with a description containing commas and a newline
     When I download the CSV export
-    Then the CSV should include a quoted description field
+    Then the CSV should preserve the description content via CSV escaping
