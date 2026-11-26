@@ -51,7 +51,10 @@ def _to_expense(row: sqlite3.Row) -> Expense:
 
 class ExpenseRepository:
     """One instance per request: the connection is opened lazily and must be
-    closed by the caller at request teardown. It is never shared across threads.
+    closed by the caller at request teardown.
+
+    Threading policy (ETT-127 review rework): keep SQLite's default
+    `check_same_thread=True` so cross-thread misuse fails fast.
     """
 
     def __init__(self, db_path: str):
@@ -60,13 +63,9 @@ class ExpenseRepository:
 
     def _connection(self) -> sqlite3.Connection:
         if self._conn is None:
-            # uri=True is required for the special in-memory shared cache URI.
-            # check_same_thread=False allows Flask test clients (and dev server)
-            # to service requests across threads while keeping a per-request
-            # repository (and thus per-thread usage) safe.
-            self._conn = sqlite3.connect(
-                self._db_path, uri=True, check_same_thread=False
-            )
+            # uri=True is required for special SQLite URI paths (e.g.,
+            # file:...mode=memory&cache=shared used in some tests).
+            self._conn = sqlite3.connect(self._db_path, uri=True)
             self._conn.row_factory = sqlite3.Row
         return self._conn
 
@@ -105,6 +104,7 @@ class ExpenseRepository:
 
     def update(self, expense_id: int, expense: ValidExpense) -> int:
         """Return the number of rows changed (0 when the id does not exist)."""
+
         with self._transaction() as conn:
             cursor = conn.execute(
                 "UPDATE expenses SET amount_minor = ?, category = ?, description = ?"
@@ -121,6 +121,7 @@ class ExpenseRepository:
 
     def delete(self, expense_id: int) -> int:
         """Return the number of rows deleted (0 when the id does not exist)."""
+
         with self._transaction() as conn:
             cursor = conn.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
             return cursor.rowcount
@@ -160,6 +161,7 @@ class ExpenseRepository:
 
     def monthly_totals(self) -> list[sqlite3.Row]:
         """Return monthly totals grouped by YYYY-MM."""
+
         return (
             self._connection()
             .execute(

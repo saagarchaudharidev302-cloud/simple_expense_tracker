@@ -1,7 +1,7 @@
 # Implementation Status
 
 ## Overall
-- Status: **Completed** (implementation present in repository)
+- Status: **Completed (rework applied)**
 - Branch: `development`
 
 ## Completed
@@ -11,17 +11,14 @@
 - ETT-129: Implement `GET /export.csv`
 - ETT-131: Monthly totals summary view (repo aggregation + UI)
 
+## Rework (2026-11-26)
+- Fixed HIGH-1 and HIGH-2 from `docs/review/code_review_report.md`.
+
 ## Verification
-- Tests: `.venv\\Scripts\\python.exe -m pytest -q`: **PASS** (243 tests, 3.64s)
+- Tests: `.venv\\Scripts\\python.exe -m pytest -q`: **PASS** (257 tests, 2.57s)
 - App smoke check (manual):
-  - Start: `.venv\\Scripts\\python.exe -m expense_tracker --port 5055`
+  - Start (background): `FLASK_APP=expense_tracker.app:create_app` `EXPENSE_DB_PATH=data\\smoke.db` `.venv\\Scripts\\python.exe -m flask run --port 5055`
   - `GET /`: **200 OK**
-  - `GET /export.csv`: **200 OK** (`Content-Type: text/csv; charset=utf-8`)
-  - `GET /summary`: **200 OK**
 
 ## Blockers
 - None
-
-## Follow-ups
-- Repo has **untracked** local artifacts in working tree: `data/`, `src/data/`, `docs/review/`, `output/pr-description.md`.
-  - Recommend keeping these untracked and/or adding appropriate `.gitignore` entries if they are developer-local artifacts.
