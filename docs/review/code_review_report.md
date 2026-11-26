@@ -6,184 +6,100 @@ Scope: Review changes on `development` (current HEAD) against approved requireme
 
 Approved references:
 - Jira drafts: `docs/analysis/jira_drafts.md`
-- Approved requirements: `docs/requirements/approved_requirements.md`
 - Implementation plan: `docs/plan/implementation_plan.md`
 - Design docs: `docs/design/*`
 
-## Scope notes
-- `development` HEAD commit: `dcec392` — documentation only (`docs/implementation/*`).
-- Functional stories (ETT-124/125/127/129/131) were implemented in earlier commits on the branch and are included in this review as part of the branch state.
+## Review baseline
+- Branch: `development`
+- HEAD commit: `c2160fe` — `ETT-127 Rework: robust Host parsing incl IPv6; restore SQLite thread safety`
+
+## What changed since last review
+This review focuses on verifying the rework addressing prior High findings:
+- **HIGH-1** (Host parsing robustness + IPv6 handling)
+- **HIGH-2** (SQLite `check_same_thread=False`)
 
 ## Verification
-- Automated tests executed in repo venv:
-  - `C:\Users\SagarChaudhary\Documents\simple_expense_tracker\.venv\Scripts\python -m pytest -q`
-  - Result: **243 passed in 2.16s**
+- Automated tests:
+  - `python -m pytest -q`
+  - Result (per implementation report): **257 passed**
 
-## Requirements/plan alignment (high level)
-- ETT-124/125 (DB path + repo hygiene): Present on branch per plan; docs indicate default DB path is `data/expenses.db`.
-- ETT-127 (relax Host/port validation): Implemented per plan intent (hostname allowlist primary; port mismatch no longer blocks typical local usage). Remaining concern: parsing robustness for IPv6/bracketed hosts.
-- ETT-129 (CSV export): `/export.csv` exists and is covered by tests (per previous report); remaining concerns relate to streaming/charset (non-blocking unless required).
-- ETT-131 (Monthly summary): `/summary` exists with aggregation; verify UX details (month→list links) match acceptance criteria.
+## Requirements/plan alignment (targeted)
+### ETT-127 — Host validation policy and tests
+- Plan/LLD intent: hostname allowlist is primary control; do not reject solely due to port mismatch.
+- Current implementation:
+  - Added `_extract_hostname()` supporting `host`, `host:port`, `[ipv6]`, `[ipv6]:port`.
+  - Allowed hostnames include `localhost`, `127.0.0.1`, and IPv6 loopback `::1`.
+  - `_host_is_allowed()` uses extracted hostname and rejects invalid host formats.
+- Tests added for:
+  - IPv4/localhost allow
+  - bracketed IPv6 loopback allow
+  - non-local deny
+
+### SQLite thread safety
+- Plan intent: avoid cross-thread connection sharing.
+- Current implementation: uses SQLite default `check_same_thread=True` (by removing `check_same_thread=False`).
 
 ## Findings
 
 ### Critical (0)
 None.
 
-### High (2)
+### High (0)
+None.
 
-#### HIGH-1 — Host validation is not robust for IPv6 / bracketed hosts and can mis-parse hostname
+### Medium (1)
+
+#### MED-1 — `_host_is_allowed()` contains redundant/unreachable logic (minor maintainability)
 **Files:**
 - `src/expense_tracker/app.py`
 
 **What:**
-Host parsing logic uses string splitting that is fragile for IPv6 literals and bracketed host formats (e.g., `Host: [::1]:5000`) and any host containing multiple `:` characters.
+After checking `hostname in ALLOWED_HOSTNAMES`, the function performs:
+```python
+if ":" not in hostname and not _HOST_RE.fullmatch(hostname):
+    return False
+return False
+```
+The final `return False` makes the regex block redundant for correctness; and because non-local hostnames return False anyway, this block currently does not change behavior.
 
 **Impact:**
-- Legitimate local requests over IPv6 loopback may be rejected.
-- Ambiguous parsing can lead to inconsistent allow/deny behavior on malformed Host headers.
+- Low runtime risk; but increases cognitive load and may confuse future edits.
 
 **Recommendation:**
-- Make hostname extraction explicit and safe:
-  - If host starts with `[`, extract up to `]`.
-  - Else split from the right on a single `:` to remove port.
-- Decide policy for IPv6:
-  - Either support loopback (`::1`) explicitly and test it, or explicitly reject IPv6 hosts and document that restriction.
-- Add tests for bracketed IPv6 host cases aligned with the chosen policy.
+- Simplify to:
+  - `return hostname in ALLOWED_HOSTNAMES`
+  - If you want malformed host rejection, enforce it before allowlist checks (and add tests).
 
----
+### Low (2)
 
-#### HIGH-2 — SQLite connection created with `check_same_thread=False` increases risk of cross-thread misuse
+#### LOW-1 — Unit tests import private functions from app module
 **Files:**
-- `src/expense_tracker/repository.py`
+- `tests/unit/test_request_security.py`
 
 **What:**
-SQLite connections are created with `check_same_thread=False`.
+Tests import `_extract_hostname` and `_host_is_allowed` (private by convention).
 
 **Impact:**
-- If a repository/connection is accidentally shared across threads (common with threaded Flask dev server or WSGI), this can lead to concurrency bugs and potential data corruption.
-- Removes SQLite’s built-in protection that would fail fast.
+- Acceptable for unit tests, but can make refactors noisier.
 
 **Recommendation:**
-- Prefer `check_same_thread=True` and ensure connection lifecycle is per-request/per-operation.
-- If this setting is only needed for shared-cache in-memory tests, confine it to tests or document and enforce non-shared repository usage.
+- Keep as-is if intentional; alternatively, test via request handling behavior (integration) if you want to decouple.
 
-### Medium (4)
+---
 
-#### MED-1 — IPv6 scope comment/policy not enforced and not covered by tests
+#### LOW-2 — IPv6 support decision should be mentioned in docs (if not already)
 **Files:**
-- `src/expense_tracker/app.py`
-- `tests/*` (security/host tests)
+- `README.md` (potential)
 
 **What:**
-IPv6 behavior is implicitly determined by parsing rather than explicitly supported or explicitly rejected.
+Implementation now explicitly supports IPv6 loopback `::1`.
 
 **Impact:**
-Risk of regressions and unclear local-only security policy.
+- Minor: users might not realize IPv6 loopback works or is supported.
 
 **Recommendation:**
-Add explicit handling + tests aligned to the security posture.
-
----
-
-#### MED-2 — CSV export builds full CSV in memory (non-streaming)
-**Files:**
-- `src/expense_tracker/web.py`
-
-**What:**
-CSV is generated into `StringIO` then returned as a complete response body.
-
-**Impact:**
-Potential memory spike for unusually large local datasets.
-
-**Recommendation:**
-Consider streaming via a generator + `Response(stream_with_context(...))`, or document that exports are intended for small local datasets.
-
----
-
-#### MED-3 — Security/logging regression risk: reduced coverage for error-path logging/sanitization
-**Files:**
-- `tests/integration/test_errors_and_security.py`
-
-**What:**
-Some previously broader coverage for error handling/logging appears reduced (per earlier review notes).
-
-**Impact:**
-If approved requirements include explicit logging/sanitization guarantees, reduced tests may allow regressions.
-
-**Recommendation:**
-Cross-check against `docs/requirements/approved_requirements.md`; if still required, reintroduce minimal targeted tests for:
-- no traceback leakage to client
-- safe error messages
-
----
-
-#### MED-4 — Minor-units currency assumption not explicitly documented
-**Files:**
-- `src/expense_tracker/service.py`
-- `src/expense_tracker/repository.py`
-
-**What:**
-Aggregation uses minor units (good), but the assumption that amounts are 2-decimal currencies is implicit.
-
-**Impact:**
-Low near-term; potential confusion if extending to other currencies.
-
-**Recommendation:**
-Add a short comment/doc note stating the assumption.
-
-### Low (4)
-
-#### LOW-1 — Multiple Jira draft files may cause confusion
-**Files:**
-- `docs/analysis/jira-drafts.md`
-- `docs/analysis/jira_drafts.md`
-- `docs/jira/jira_drafts.md`
-
-**Impact:**
-Reviewers may reference the wrong source of truth.
-
-**Recommendation:**
-Consolidate or add a single canonical doc with links.
-
----
-
-#### LOW-2 — `.gitignore` build ignore specificity
-**Files:**
-- `.gitignore`
-
-**What:**
-`/build/` vs `build/` behavior can be surprising if tools emit nested build directories.
-
-**Recommendation:**
-Ensure `dist/`, `*.egg-info/`, and any tool-specific outputs are ignored as intended.
-
----
-
-#### LOW-3 — CSV response charset not explicit
-**Files:**
-- `src/expense_tracker/web.py`
-
-**Impact:**
-Some clients may misinterpret non-ASCII text.
-
-**Recommendation:**
-Set `Content-Type: text/csv; charset=utf-8`.
-
----
-
-#### LOW-4 — Summary page month rows may not link back to filtered list view (UX/AC drift)
-**Files:**
-- `src/expense_tracker/templates/summary.html`
-- `src/expense_tracker/web.py`
-
-**Impact:**
-Minor deviation from ETT-131 acceptance criteria if navigation links are required.
-
-**Recommendation:**
-Add links from month rows to list view with appropriate `start`/`end` query params.
+- Add a short note in local-only security section if one exists.
 
 ## Overall assessment
-- Test suite is green.
-- Branch largely aligns to the approved plan.
-- **Not ready for approval** until High severity items are addressed or explicitly accepted (notably host parsing robustness and SQLite thread-safety configuration).
+- **Approved for Human Approval Gate** for the previously blocking issues.
+- No remaining High/Critical findings.
