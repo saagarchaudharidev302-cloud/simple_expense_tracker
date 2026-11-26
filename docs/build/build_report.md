@@ -1,54 +1,62 @@
 # Build Report
 
-## Overview
-This project is a Python (Flask) application packaged via `pyproject.toml`.
-
 ## Tech stack
-- Python
-- Flask
-- SQLite (local file)
+- Python (venv)
+- Flask web app
+- Packaging via `pyproject.toml` (setuptools)
 
-## Install / Build / Start
-### Install dependencies
-```powershell
-.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+## Install
+```bat
+.venv\Scripts\python -m pip install -r requirements-dev.txt
 ```
 
-### Build step
-No separate build step is required to run the app locally.
+## Build
+Artifacts produced in `dist/`:
+```bat
+.venv\Scripts\python -m build
+```
+- `dist/simple_expense_tracker-0.1.0.tar.gz`
+- `dist/simple_expense_tracker-0.1.0-py3-none-any.whl`
 
-(Optional packaging build, if needed)
-```powershell
-.\.venv\Scripts\python -m pip install build
-.\.venv\Scripts\python -m build -o dist
+## Start
+Start command used (background):
+```bat
+start /B "expense_tracker" .venv\Scripts\python.exe -m expense_tracker --port 5056 > build_app.log 2> build_app.err.log
 ```
 
-### Start command (background)
-```powershell
-$p = Start-Process -FilePath .\.venv\Scripts\python.exe -ArgumentList '-m','expense_tracker','--port','5056' -PassThru -WindowStyle Hidden
-$p.Id | Out-File -Encoding ascii build_app.pid
-```
+PID recording:
+- A pre-existing `build_app.pid` file was overwritten with the PID observed for the background process.
+- Note: `start /B` does not reliably expose the child PID; for cleanup, the port owner PIDs were determined via `netstat`.
 
-- PID file: `build_app.pid`
-
-### App URL and port
-- URL: `http://127.0.0.1:5056/`
-- Port: `5056`
+## App URL / Port
+- URL: http://127.0.0.1:5056/
+- Port: 5056
 
 ## Verification
-Polled the app for up to 60 seconds (every ~2 seconds) until it responded:
-```powershell
-Invoke-WebRequest -UseBasicParsing http://127.0.0.1:5056/
+Polled endpoints:
+```bat
+curl -sf http://127.0.0.1:5056/
+curl -sf http://127.0.0.1:5056/export.csv
 ```
-Result: **200 OK**
+Results: both returned successfully.
 
-## Stop command
-```powershell
-$p = Get-Content build_app.pid
-Stop-Process -Id ([int]$p) -Force
+## Stop
+```bat
+taskkill /PID <pid> /T /F
+for /f "tokens=5" %a in ('netstat -ano ^| findstr ":5056" ^| findstr LISTENING') do @echo PID=%a
+taskkill /PID 7208 /F
+taskkill /PID 13628 /F
 ```
 
-## Notes / Issues
-- PowerShell variable name `$pid` is reserved/read-only; using it caused:
-  - `Cannot overwrite variable PID because it is read-only or constant.`
-  - Fix: use `$p` (or any other variable name) instead.
+## Issues encountered / fixes
+1) **PowerShell Start-Process timed out** (tool call timeout in this environment)
+   - Attempted:
+     - `powershell -NoProfile -Command "Start-Process ..."`
+   - Fix: switched to `start /B` for background launch.
+
+2) **Port 5056 still listening after killing the first PID**
+   - Fix: identified remaining listener PIDs with `netstat -ano | findstr ":5056"` and terminated them.
+
+## Logs
+- `build_app.log`
+- `build_app.err.log`
