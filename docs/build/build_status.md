@@ -1,9 +1,10 @@
 # Build Status
 
-- **Status:** SUCCESS
-- **Timestamp (local):** 2026-11-26 14:25
+Status: **SUCCESS**
+
+Timestamp: 2026-11-26T14:40:00 (local)
 
 ## Notes
-- Environment appears to be Windows `cmd`/PowerShell (no `nohup`, no `curl`, no `ls`).
-- Used PowerShell `Start-Process` for background start and `Invoke-WebRequest` for polling.
-- Initial attempt to use `.venv/Scripts/python` failed due to shell path invocation; used `python` directly.
+- Tech stack: Python 3 + Flask.
+- Build step: none (runtime app).
+- First start attempt used `Start-Process` directly and produced a misleading PID (PowerShell wrapper remained). Retried using `cmd.exe /c` wrapper for stable background PID; app verified OK.

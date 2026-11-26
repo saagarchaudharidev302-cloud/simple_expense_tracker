@@ -1,65 +1,72 @@
-# Build Report
+# Build Report — Simple Expense Tracker
 
-## Tech stack
-- Python 3
-- Flask
-- SQLite
+Date: 2026-11-26
+Branch: `development`
 
-## Install
-```bat
-python -m venv .venv
-python -m pip install -r requirements.txt
+## Project inspection
+- Stack: **Python** (Flask) + SQLite
+- Entry point: `python -m expense_tracker`
+- Default URL: `http://127.0.0.1:5000/`
+- Database: `data/expenses.db` by default (git-ignored); override via `EXPENSE_DB_PATH`
+
+## Commands used
+### Install
+```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
 ```
 
-Notes:
-- Running in Windows cmd/PowerShell environment; calling `.venv/Scripts/python` directly was not recognized by `cmd` in this runner, so `python` was used.
+### Build
+- None (no separate build step).
 
-## Build
-- No separate build step.
-
-## Start (background)
-PowerShell was used to start the server in the background and capture the PID.
+### Start (background)
+Used a `cmd.exe /c` wrapper so the PID in `build_app.pid` is stable (the earlier `Start-Process` approach returned a wrapper PID and did not reliably bind the port).
 
 ```powershell
-# start
-powershell -NoProfile -Command "Start-Process -FilePath python -ArgumentList '-m','expense_tracker','--port','8123' -RedirectStandardOutput 'build_stdout.log' -RedirectStandardError 'build_stderr.log' -PassThru | Select-Object -ExpandProperty Id | Out-File -Encoding ascii build_app.pid"
-
-# pid
-type build_app.pid
-
-# verify (poll up to 60s)
-powershell -NoProfile -Command "$u='http://127.0.0.1:8123/'; $ok=$false; for($i=0;$i -lt 30;$i++){ try { $r=Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 $u; if($r.StatusCode -ge 200 -and $r.StatusCode -lt 500){ $ok=$true; break } } catch { Start-Sleep -Seconds 2 } }; if($ok){ 'OK' } else { 'FAIL' ; exit 1 }"
+powershell -NoProfile -Command "$p = Start-Process -FilePath cmd.exe -ArgumentList '/c', '.venv\\Scripts\\python -m expense_tracker --port 5000 1> build_stdout.log 2> build_stderr.log' -PassThru; $p.Id | Out-File -Encoding ascii build_app.pid"
 ```
 
-### URL/Port
-- URL: http://127.0.0.1:8123/
-- Port: 8123
-
-### Logs
+Artifacts/logs created in repo root:
+- `build_app.pid`
 - `build_stdout.log`
 - `build_stderr.log`
 
-## Stop
-The PID written by `Start-Process` exited quickly; the listener was owned by a different PID. Stopped the actual listening process by port lookup.
-
+### Verify
+Polled for up to 60s (every 2s):
 ```powershell
-# find owning PID for the listening port
-powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort 8123 -State Listen | Select-Object -First 5 | Format-Table -AutoSize"
-
-# stop (example PID from this run: 9732)
-powershell -NoProfile -Command "Stop-Process -Id 9732 -Force"
-
-# confirm port is free
-powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort 8123 -State Listen | Select-Object -First 1"
+powershell -NoProfile -Command "$ok=$false; for($i=0;$i -lt 30;$i++){ try { $r=Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 http://127.0.0.1:5000/; if($r.StatusCode -ge 200 -and $r.StatusCode -lt 500){ $ok=$true; break } } catch {}; Start-Sleep -Seconds 2 }; if($ok){ 'OK' } else { 'NOT_OK'; exit 1 }"
 ```
 
-## Artifacts
-- None (runtime app).
+Result: **OK**
 
-## Issues encountered / fixes
-1. **`nohup` not available** in this Windows environment.
-   - Fix: Used PowerShell `Start-Process` to run in background.
-2. **PowerShell `Start-Process` cannot redirect stdout and stderr to the same file**.
-   - Fix: Used separate log files `build_stdout.log` and `build_stderr.log`.
-3. **PID mismatch on stop**: PID captured from `Start-Process` did not match the port-owning PID.
-   - Fix: Looked up port owner with `Get-NetTCPConnection` and stopped that PID.
+### Stop
+```powershell
+powershell -NoProfile -Command "Stop-Process -Id (Get-Content build_app.pid) -Force"
+```
+
+## App URL and port
+- URL: `http://127.0.0.1:5000/`
+- Port: `5000`
+
+## Notes / issues encountered
+### Attempt 1 (failed verification)
+- Start command:
+  - `Start-Process -FilePath .venv\Scripts\python -ArgumentList @('-m','expense_tracker','--port','5000') ...`
+- Symptom:
+  - `Invoke-WebRequest http://127.0.0.1:5000/` timed out / could not connect.
+- Observations:
+  - `build_stderr.log` contained the Flask startup banner, but `Get-NetTCPConnection -LocalPort 5000 -State Listen` showed nothing.
+  - The PID written to `build_app.pid` did not correspond to the Python server process (wrapper process confusion).
+- Fix:
+  - Switched to a `cmd.exe /c` wrapper to keep a stable background process and PID.
+
+## How to run (for Testing Agent)
+From repo root:
+```powershell
+.venv\Scripts\python -m pip install -r requirements-dev.txt
+powershell -NoProfile -Command "$p = Start-Process -FilePath cmd.exe -ArgumentList '/c', '.venv\\Scripts\\python -m expense_tracker --port 5000' -PassThru; $p.Id"
+# then hit: http://127.0.0.1:5000/
+```
+Stop with:
+```powershell
+Stop-Process -Id <PID> -Force
+```
