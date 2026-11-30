@@ -2,6 +2,7 @@
 
 import logging
 import os
+import re
 from datetime import date
 from pathlib import Path
 from typing import Callable
@@ -14,8 +15,7 @@ from expense_tracker.repository import ExpenseRepository
 from expense_tracker.service import ExpenseService, NotFoundError
 
 DEFAULT_DB_PATH = "data/expenses.db"
-ALLOWED_HOSTNAMES = frozenset({"127.0.0.1", "localhost"})
-DEFAULT_HTTP_PORT = "80"
+ALLOWED_HOSTNAMES = frozenset({"127.0.0.1", "localhost", "::1"})
 
 logger = logging.getLogger("expense_tracker")
 
@@ -39,12 +39,62 @@ def _error_page(status: int, message: str | None = None):
     return render_template("error.html", heading=heading, message=message or default_message), status
 
 
+# Conservative character allowlist to avoid accepting obviously malformed Host values.
+_HOST_RE = re.compile(r"^[A-Za-z0-9.\-]+$")
+
+
+def _extract_hostname(host: str) -> str | None:
+    """Extract hostname portion from a Host header value.
+
+    Supports:
+    - host
+    - host:port
+    - [ipv6]
+    - [ipv6]:port
+
+    Returns None when parsing fails.
+    """
+
+    host = (host or "").strip()
+    if not host:
+        return None
+
+    if host.startswith("["):
+        end = host.find("]")
+        if end == -1:
+            return None
+        hostname = host[1:end]
+        rest = host[end + 1 :]
+        if rest and not rest.startswith(":"):
+            return None
+        return hostname
+
+    hostname, sep, port = host.rpartition(":")
+    if sep:
+        if not port.isdigit():
+            return None
+        return hostname
+    return host
+
+
 def _host_is_allowed() -> bool:
-    hostname, sep, port = request.host.rpartition(":")
-    if not sep:
-        hostname, port = request.host, DEFAULT_HTTP_PORT
-    listening_port = request.environ.get("SERVER_PORT", DEFAULT_HTTP_PORT)
-    return hostname in ALLOWED_HOSTNAMES and port == str(listening_port)
+    """Allow only local hostnames.
+
+    Policy (ETT-127): hostname allowlist is the primary control. Do not reject
+    legitimate local/proxied setups solely due to a Host port mismatch.
+
+    IPv6 loopback (::1) is supported.
+    """
+
+    hostname = _extract_hostname(request.host)
+    if hostname is None:
+        return False
+
+    # Reject obviously malformed hostname values early (defense in depth).
+    if hostname not in ALLOWED_HOSTNAMES and not _HOST_RE.fullmatch(hostname):
+        return False
+
+    return hostname in ALLOWED_HOSTNAMES
 
 
 def _origin_matches_host() -> bool:
@@ -92,6 +142,7 @@ def _register_error_handlers(app: Flask) -> None:
 
 def get_service() -> ExpenseService:
     """Service bound to a per-request repository, closed at teardown."""
+
     if "service" not in g:
         g.repository = ExpenseRepository(current_app.config["DB_PATH"])
         g.service = ExpenseService(g.repository, current_app.config["TODAY"])

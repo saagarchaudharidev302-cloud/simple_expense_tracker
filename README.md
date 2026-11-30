@@ -7,24 +7,31 @@ A generic framework that turns a user story into a reviewed, verified pull reque
 A single-user, local-only web app for recording, listing, filtering, editing and deleting personal expenses (Flask + SQLite). It binds to `127.0.0.1` only, with debug off.
 
 ### Install
+
 ```bash
 python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements-dev.txt   # Windows (Git Bash)
 # Linux/macOS: .venv/bin/python -m pip install -r requirements-dev.txt
 ```
+
 `requirements.txt` holds the runtime dependency (Flask); `requirements-dev.txt` adds pytest and pip-audit.
 
 ### Run
+
 ```bash
-PYTHONPATH=src .venv/Scripts/python -m expense_tracker            # http://127.0.0.1:5000/
-PYTHONPATH=src .venv/Scripts/python -m expense_tracker --port 8123
+# Option A: module
+.venv/Scripts/python -m expense_tracker            # http://127.0.0.1:5000/
+.venv/Scripts/python -m expense_tracker --port 8123
 ```
-The package is not installed into the environment, so `PYTHONPATH=src` (PowerShell: `$env:PYTHONPATH="src"`) is required. Stop the server with Ctrl+C.
+
+Stop the server with Ctrl+C.
+
 The database file is created on first start. Set `EXPENSE_DB_PATH` to choose its location (default `data/expenses.db`, git-ignored):
 ```bash
-PYTHONPATH=src EXPENSE_DB_PATH=/path/to/expenses.db .venv/Scripts/python -m expense_tracker
+EXPENSE_DB_PATH=/path/to/expenses.db .venv/Scripts/python -m expense_tracker
 ```
-Only `localhost` / `127.0.0.1` Host headers are accepted. Host and debug mode cannot be configured.
+
+Only `localhost` / `127.0.0.1` / `::1` Host headers are accepted (including bracketed IPv6 like `[::1]:5000`). Host and debug mode cannot be configured.
 
 ### Test
 ```bash

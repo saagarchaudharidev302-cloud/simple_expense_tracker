@@ -1,0 +1,480 @@
+<testsuites id="" name="" tests="11" failures="1" skipped="0" errors="7" time="135.588662">
+<testsuite name="ETT-127_host_validation.spec.ts" timestamp="2026-11-26T05:43:27.769Z" hostname="chromium" tests="3" failures="0" skipped="0" time="0.115" errors="0">
+<testcase name="Host validation (local-only) › TC-009 @ETT-127 Host localhost:anyport is allowed" classname="ETT-127_host_validation.spec.ts" time="0.067">
+</testcase>
+<testcase name="Host validation (local-only) › TC-010 @ETT-127 Host 127.0.0.1:anyport is allowed" classname="ETT-127_host_validation.spec.ts" time="0.024">
+</testcase>
+<testcase name="Host validation (local-only) › TC-011 @ETT-127 Non-local Host is rejected" classname="ETT-127_host_validation.spec.ts" time="0.024">
+</testcase>
+</testsuite>
+<testsuite name="ETT-129_export_csv.spec.ts" timestamp="2026-11-26T05:43:27.769Z" hostname="chromium" tests="4" failures="0" skipped="0" time="65.647" errors="4">
+<testcase name="CSV Export › TC-001 @ETT-129 Export CSV from list downloads a CSV with header" classname="ETT-129_export_csv.spec.ts" time="0.503">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\video.webm]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\error-context.md]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="download.text is not a function" type="TypeError">
+<![CDATA[  [chromium] › ETT-129_export_csv.spec.ts:9:3 › CSV Export › TC-001 @ETT-129 Export CSV from list downloads a CSV with header 
+
+    TypeError: download.text is not a function
+
+       at ..\utils\app.ts:54
+
+      52 |     page.getByRole('link', { name: /export csv/i }).click(),
+      53 |   ]);
+    > 54 |   return await download.text();
+         |                         ^
+      55 | }
+      56 |
+        at downloadCsv (C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\utils\app.ts:54:25)
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-129_export_csv.spec.ts:11:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-814a3-downloads-a-CSV-with-header-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="CSV Export › TC-002 @ETT-129 Export CSV includes newly created expense" classname="ETT-129_export_csv.spec.ts" time="0.7">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\video.webm]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\error-context.md]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="download.text is not a function" type="TypeError">
+<![CDATA[  [chromium] › ETT-129_export_csv.spec.ts:16:3 › CSV Export › TC-002 @ETT-129 Export CSV includes newly created expense 
+
+    TypeError: download.text is not a function
+
+       at ..\utils\app.ts:54
+
+      52 |     page.getByRole('link', { name: /export csv/i }).click(),
+      53 |   ]);
+    > 54 |   return await download.text();
+         |                         ^
+      55 | }
+      56 |
+        at downloadCsv (C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\utils\app.ts:54:25)
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-129_export_csv.spec.ts:18:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-cd233-ludes-newly-created-expense-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="CSV Export › TC-003 @ETT-129 Export CSV respects category filter" classname="ETT-129_export_csv.spec.ts" time="32.278">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\video.webm]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\error-context.md]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded while running &quot;beforeEach&quot; hook." type="Error">
+<![CDATA[  [chromium] › ETT-129_export_csv.spec.ts:22:3 › CSV Export › TC-003 @ETT-129 Export CSV respects category filter 
+
+    Test timeout of 30000ms exceeded while running "beforeEach" hook.
+
+      3 |
+      4 | test.describe('CSV Export', () => {
+    > 5 |   test.beforeEach(async ({ page }) => {
+        |        ^
+      6 |     await clearAllExpensesViaUI(page);
+      7 |   });
+      8 |
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-129_export_csv.spec.ts:5:8
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+    ============================================================
+
+       at ..\utils\app.ts:34
+
+      32 |     await editLink.click();
+      33 |     await page.getByRole('button', { name: /delete/i }).click();
+    > 34 |     await page.waitForURL(/\/$/);
+         |                ^
+      35 |   }
+      36 | }
+      37 |
+        at clearAllExpensesViaUI (C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\utils\app.ts:34:16)
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-129_export_csv.spec.ts:6:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-a6456-SV-respects-category-filter-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="CSV Export › TC-004 @ETT-129 Export CSV escapes commas and quotes in description" classname="ETT-129_export_csv.spec.ts" time="32.166">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\video.webm]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\error-context.md]]
+
+[[ATTACHMENT|artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded while running &quot;beforeEach&quot; hook." type="Error">
+<![CDATA[  [chromium] › ETT-129_export_csv.spec.ts:34:3 › CSV Export › TC-004 @ETT-129 Export CSV escapes commas and quotes in description 
+
+    Test timeout of 30000ms exceeded while running "beforeEach" hook.
+
+      3 |
+      4 | test.describe('CSV Export', () => {
+    > 5 |   test.beforeEach(async ({ page }) => {
+        |        ^
+      6 |     await clearAllExpensesViaUI(page);
+      7 |   });
+      8 |
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-129_export_csv.spec.ts:5:8
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+    ============================================================
+
+       at ..\utils\app.ts:34
+
+      32 |     await editLink.click();
+      33 |     await page.getByRole('button', { name: /delete/i }).click();
+    > 34 |     await page.waitForURL(/\/$/);
+         |                ^
+      35 |   }
+      36 | }
+      37 |
+        at clearAllExpensesViaUI (C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\utils\app.ts:34:16)
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-129_export_csv.spec.ts:6:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\test_results\artifacts\ETT-129_export_csv-CSV-Exp-82061-s-and-quotes-in-description-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+<testsuite name="ETT-131_monthly_summary.spec.ts" timestamp="2026-11-26T05:43:27.769Z" hostname="chromium" tests="4" failures="1" skipped="0" time="106.211" errors="3">
+<testcase name="Monthly Summary › TC-005 @ETT-131 Summary page shows a monthly totals table" classname="ETT-131_monthly_summary.spec.ts" time="11.169">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\video.webm]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\error-context.md]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › ETT-131_monthly_summary.spec.ts:9:3 › Monthly Summary › TC-005 @ETT-131 Summary page shows a monthly totals table 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('table')
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('table') with timeout 10000ms
+      - waiting for getByRole('table')
+
+
+      10 |     await page.goto('/summary');
+      11 |     await expect(page.getByRole('heading', { name: /monthly summary/i })).toBeVisible();
+    > 12 |     await expect(page.getByRole('table')).toBeVisible();
+         |                                           ^
+      13 |   });
+      14 |
+      15 |   test('TC-006 @ETT-131 Summary page includes totals for multiple months', async ({ page }) => {
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-131_monthly_summary.spec.ts:12:43
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1a3f0-hows-a-monthly-totals-table-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+<testcase name="Monthly Summary › TC-006 @ETT-131 Summary page includes totals for multiple months" classname="ETT-131_monthly_summary.spec.ts" time="30.539">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\video.webm]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\error-context.md]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [chromium] › ETT-131_monthly_summary.spec.ts:15:3 › Monthly Summary › TC-006 @ETT-131 Summary page includes totals for multiple months 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.selectOption: Test timeout of 30000ms exceeded.
+    Browser logs:
+
+    <launching> C:\Users\SagarChaudhary\AppData\Local\ms-playwright\chromium_headless_shell-1255\chrome-headless-shell-win64\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=C:\Users\SAGARC~1\AppData\Local\Temp\playwright_chromiumdev_profile-6ODEFC --remote-debugging-pipe --no-startup-window
+    <launched> pid=17772
+    [pid=17772] <gracefully close start>
+    Call log:
+      - waiting for getByLabel(/category/i)
+        - locator resolved to <select name="category">…</select>
+      - attempting select option action
+        2 × waiting for element to be visible and enabled
+          - did not find some options
+        - retrying select option action
+        - waiting 20ms
+        2 × waiting for element to be visible and enabled
+          - did not find some options
+        - retrying select option action
+          - waiting 100ms
+        58 × waiting for element to be visible and enabled
+           - did not find some options
+         - retrying select option action
+           - waiting 500ms
+        - waiting for element to be visible and enabled
+
+
+       at ..\utils\app.ts:42
+
+      40 |   await page.getByRole('link', { name: /add expense/i }).click();
+      41 |   await page.getByLabel(/amount/i).fill(data.amount);
+    > 42 |   await page.getByLabel(/category/i).selectOption({ label: data.category });
+         |                                      ^
+      43 |   await page.getByLabel(/description/i).fill(data.description);
+      44 |   await page.getByLabel(/date/i).fill(data.date);
+      45 |   await page.getByRole('button', { name: /save/i }).click();
+        at addExpense (C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\utils\app.ts:42:38)
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-131_monthly_summary.spec.ts:17:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-1b7d2--totals-for-multiple-months-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Monthly Summary › TC-007 @ETT-131 Summary page month links navigate to filtered list view" classname="ETT-131_monthly_summary.spec.ts" time="32.09">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\video.webm]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\error-context.md]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded." type="Error">
+<![CDATA[  [chromium] › ETT-131_monthly_summary.spec.ts:26:3 › Monthly Summary › TC-007 @ETT-131 Summary page month links navigate to filtered list view 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('link', { name: '2026-11' })
+
+
+      28 |
+      29 |     await page.goto('/summary');
+    > 30 |     await page.getByRole('link', { name: '2026-11' }).click();
+         |                                                       ^
+      31 |     await expect(page).toHaveURL(/\/?(.*&)?start=2026-11-01/);
+      32 |     await expect(page.getByRole('heading', { name: /expenses/i })).toBeVisible();
+      33 |   });
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-131_monthly_summary.spec.ts:30:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-49e89-igate-to-filtered-list-view-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+<testcase name="Monthly Summary › TC-008 @ETT-131 Summary page handles no expenses without errors" classname="ETT-131_monthly_summary.spec.ts" time="32.413">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\test-failed-1.png]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\video.webm]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\error-context.md]]
+
+[[ATTACHMENT|artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\trace.zip]]
+]]>
+</system-out>
+<error message="Test timeout of 30000ms exceeded while running &quot;beforeEach&quot; hook." type="Error">
+<![CDATA[  [chromium] › ETT-131_monthly_summary.spec.ts:35:3 › Monthly Summary › TC-008 @ETT-131 Summary page handles no expenses without errors 
+
+    Test timeout of 30000ms exceeded while running "beforeEach" hook.
+
+      3 |
+      4 | test.describe('Monthly Summary', () => {
+    > 5 |   test.beforeEach(async ({ page }) => {
+        |        ^
+      6 |     await clearAllExpensesViaUI(page);
+      7 |   });
+      8 |
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-131_monthly_summary.spec.ts:5:8
+
+    Error: page.waitForURL: Test timeout of 30000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+    ============================================================
+
+       at ..\utils\app.ts:34
+
+      32 |     await editLink.click();
+      33 |     await page.getByRole('button', { name: /delete/i }).click();
+    > 34 |     await page.waitForURL(/\/$/);
+         |                ^
+      35 |   }
+      36 | }
+      37 |
+        at clearAllExpensesViaUI (C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\utils\app.ts:34:16)
+        at C:\Users\SagarChaudhary\Documents\simple_expense_tracker\docs\testing\automated_tests\tests\ETT-131_monthly_summary.spec.ts:6:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\test_results\artifacts\ETT-131_monthly_summary-Mo-c9bc0--no-expenses-without-errors-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</error>
+</testcase>
+</testsuite>
+</testsuites>

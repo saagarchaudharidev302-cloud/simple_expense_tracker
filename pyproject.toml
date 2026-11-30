@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simple-expense-tracker"
+version = "0.1.0"
+description = "A single-user, local-only web app for recording personal expenses (Flask + SQLite)."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Sagar Chaudhary" }]
+license = { text = "MIT" }
+dependencies = [
+  "Flask>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "pip-audit>=2.7",
+]
+
+[project.scripts]
+expense-tracker = "expense_tracker.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+

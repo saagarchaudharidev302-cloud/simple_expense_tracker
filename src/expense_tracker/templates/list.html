@@ -15,6 +15,7 @@
   <label>End date <input type="date" name="end" value="{{ filters.end }}"></label>
   <button type="submit">Filter</button>
   <a href="{{ url_for('web.list_page') }}">Clear filters</a>
+  <a href="{{ url_for('web.export_csv', category=filters.category, start=filters.start, end=filters.end) }}">Export CSV</a>
 </form>
 {% for message in result.messages.values() %}<p class="error">{{ message }}</p>{% endfor %}
 

@@ -7,7 +7,11 @@
   <title>{% block title %}Expense Tracker{% endblock %}</title>
 </head>
 <body>
-  <nav class="site-nav"><a href="{{ url_for('web.list_page') }}">Expenses</a> <a href="{{ url_for('web.new_form') }}">Add expense</a></nav>
+  <nav class="site-nav">
+    <a href="{{ url_for('web.list_page') }}">Expenses</a>
+    <a href="{{ url_for('web.new_form') }}">Add expense</a>
+    <a href="{{ url_for('web.summary_page') }}">Summary</a>
+  </nav>
   <main class="container">
   {% block content %}{% endblock %}
   </main>

@@ -1,4 +1,5 @@
 """SQLite access only: schema, CRUD and the filtered, ordered list."""
+
 import sqlite3
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -50,7 +51,10 @@ def _to_expense(row: sqlite3.Row) -> Expense:
 
 class ExpenseRepository:
     """One instance per request: the connection is opened lazily and must be
-    closed by the caller at request teardown. It is never shared across threads.
+    closed by the caller at request teardown.
+
+    Threading policy (ETT-127 review rework): keep SQLite's default
+    `check_same_thread=True` so cross-thread misuse fails fast.
     """
 
     def __init__(self, db_path: str):
@@ -59,7 +63,9 @@ class ExpenseRepository:
 
     def _connection(self) -> sqlite3.Connection:
         if self._conn is None:
-            self._conn = sqlite3.connect(self._db_path)
+            # uri=True is required for special SQLite URI paths (e.g.,
+            # file:...mode=memory&cache=shared used in some tests).
+            self._conn = sqlite3.connect(self._db_path, uri=True)
             self._conn.row_factory = sqlite3.Row
         return self._conn
 
@@ -98,10 +104,11 @@ class ExpenseRepository:
 
     def update(self, expense_id: int, expense: ValidExpense) -> int:
         """Return the number of rows changed (0 when the id does not exist)."""
+
         with self._transaction() as conn:
             cursor = conn.execute(
-                "UPDATE expenses SET amount_minor = ?, category = ?, description = ?,"
-                " expense_date = ? WHERE id = ?",
+                "UPDATE expenses SET amount_minor = ?, category = ?, description = ?"
+                ", expense_date = ? WHERE id = ?",
                 (
                     expense.amount_minor,
                     expense.category,
@@ -114,6 +121,7 @@ class ExpenseRepository:
 
     def delete(self, expense_id: int) -> int:
         """Return the number of rows deleted (0 when the id does not exist)."""
+
         with self._transaction() as conn:
             cursor = conn.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
             return cursor.rowcount
@@ -150,3 +158,18 @@ class ExpenseRepository:
             .fetchall()
         )
         return [_to_expense(r) for r in rows]
+
+    def monthly_totals(self) -> list[sqlite3.Row]:
+        """Return monthly totals grouped by YYYY-MM."""
+
+        return (
+            self._connection()
+            .execute(
+                "SELECT substr(expense_date, 1, 7) AS month, "
+                "SUM(amount_minor) AS total_minor "
+                "FROM expenses "
+                "GROUP BY month "
+                "ORDER BY month DESC"
+            )
+            .fetchall()
+        )

@@ -1,6 +1,9 @@
 """HTTP routes: list page, create, edit and delete flows."""
 
-from flask import Blueprint, redirect, render_template, request, url_for
+import csv
+import io
+
+from flask import Blueprint, Response, redirect, render_template, request, url_for
 
 from expense_tracker.app import get_service
 from expense_tracker.service import EMPTY_NO_MATCH
@@ -30,6 +33,28 @@ def list_page():
         flash_message=_FLASH_MESSAGES.get(request.args.get("msg", "")),
         no_match=result.empty_state == EMPTY_NO_MATCH,
     )
+
+
+@bp.get("/export.csv")
+def export_csv():
+    raw_filters = {key: request.args.get(key, "") for key in _FILTER_KEYS}
+    expenses = get_service().export_expenses(raw_filters)
+
+    buf = io.StringIO(newline="")
+    writer = csv.writer(buf)
+    writer.writerow(["date", "category", "description", "amount"])
+    for e in expenses:
+        writer.writerow([e.expense_date.isoformat(), e.category, e.description, e.amount_display])
+
+    response = Response(buf.getvalue(), mimetype="text/csv")
+    response.headers["Content-Disposition"] = 'attachment; filename="expenses.csv"'
+    return response
+
+
+@bp.get("/summary")
+def summary_page():
+    summary = get_service().monthly_summary()
+    return render_template("summary.html", summary=summary)
 
 
 def _render_form(
